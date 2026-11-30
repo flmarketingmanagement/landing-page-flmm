@@ -146,10 +146,14 @@ function flmm_news_validate( $p ) {
 				$probs[] = "$lang: respuesta FAQ \"" . mb_substr( $qa[0], 0, 40 ) . "\" tiene $w palabras (40 a 60)";
 			}
 		}
-		foreach ( array( 'title SEO' => $t, 'description' => $desc, 'intro' => $d['intro'], 'faq_title' => $d['faq_title'], 'slug' => str_replace( '-', ' ', $d['slug'] ) ) as $label => $txt ) {
+		foreach ( array( 'title SEO' => $t, 'description' => $desc, 'intro' => $d['intro'], 'faq_title' => $d['faq_title'] ) as $label => $txt ) {
 			if ( false === strpos( flmm_news_plain( $txt ), $kw ) ) {
 				$probs[] = "$lang: la keyword \"$kw\" no está en $label";
 			}
+		}
+		// El slug no lleva tildes ni mayúsculas: se compara con la keyword convertida a slug.
+		if ( false === strpos( sanitize_title( $d['slug'] ), sanitize_title( $kw ) ) ) {
+			$probs[] = "$lang: el slug debe contener la keyword como \"" . sanitize_title( $kw ) . '"';
 		}
 		$subs = array();
 		$text = array( $d['tldr'], $d['intro'] );
