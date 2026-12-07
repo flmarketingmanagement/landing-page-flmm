@@ -19,9 +19,10 @@ function flmm_mig_es_slugs() {
 		'performance-marketing'   => 'marketing-de-performance',
 		'seo-aeo'                 => 'posicionamiento-seo-aeo',
 		'aeo-content'             => 'contenido-aeo',
+		'ai-visibility'           => 'visibilidad-en-ia',
 		'design-branding'         => 'contenido-creativo-multimedia',
 		'website'                 => 'ecommerce-y-sitios-web',
-		'growth-hacking'          => 'estrategias-growth-hacking',
+		'growth-marketing'          => 'estrategias-growth-marketing',
 		'analytics'               => 'analitica-de-marketing',
 		'ai-assistants'           => 'asistentes-de-ia',
 		'marketing-automation'    => 'automatizacion-de-marketing',
@@ -34,13 +35,23 @@ function flmm_mig_es_slugs() {
 }
 
 /**
+ * Páginas que cambiaron de slug: slug EN nuevo => slug EN anterior.
+ * La migración renombra la página existente en vez de crear otra (conserva ID, traducción e historial).
+ */
+function flmm_mig_renamed_pages() {
+	return array(
+		'growth-marketing' => array( 'en' => 'growth-hacking', 'es' => 'estrategias-growth-hacking' ),
+	);
+}
+
+/**
  * Títulos SEO que corrigen los de src/ que pasan de 60 caracteres.
  */
 function flmm_mig_title_overrides() {
 	return array(
-		'growth-hacking'       => array(
-			'en' => 'Growth Hacking: Acquisition & Retention | FL Marketing',
-			'es' => 'Growth hacking: adquisición y retención | FL Marketing',
+		'growth-marketing'       => array(
+			'en' => 'Growth Marketing: Acquisition & Retention | FL Marketing',
+			'es' => 'Growth marketing: adquisición y retención | FL Marketing',
 		),
 		'marketing-automation' => array(
 			'es' => 'Automatización de marketing y Martech | FL Marketing',
@@ -57,9 +68,10 @@ function flmm_mig_media() {
 		'performance-marketing' => array( 'Performance marketing agency: scattered audiences focused into a single conversion', 'Agencia de performance marketing: audiencias dispersas que se enfocan en una sola conversión' ),
 		'seo-aeo'               => array( 'AEO and SEO services: content connected to search engines and AI answers', 'Servicios de AEO y SEO: contenido conectado a buscadores y a respuestas de IA' ),
 		'aeo-content'           => array( 'AEO content: an article feeding answers in ChatGPT, Claude, Google, Gemini and Perplexity', 'Contenido AEO: un artículo que alimenta respuestas en ChatGPT, Claude, Google, Gemini y Perplexity' ),
+		'ai-visibility'         => array( 'AI visibility: AI answers, one of them citing your brand, connected to a share of voice chart', 'Visibilidad en IA: respuestas de IA, una de ellas cita tu marca, conectadas a un gráfico de share of voice' ),
 		'design-branding'       => array( 'Graphic design and branding: typography, video and audio assets for creative content', 'Diseño gráfico y branding: tipografía, video y audio para contenido creativo' ),
 		'website'               => array( 'E-commerce development: product page, mobile store, cart and checkout', 'Desarrollo de e-commerce: página de producto, tienda móvil, carrito y pago' ),
-		'growth-hacking'        => array( 'Growth hacking: a rocket rising over growth metrics and experiments', 'Growth hacking: un cohete que sube sobre métricas de crecimiento y experimentos' ),
+		'growth-marketing'        => array( 'Growth marketing: a rocket rising over growth metrics and experiments', 'Growth marketing: un cohete que sube sobre métricas de crecimiento y experimentos' ),
 		'analytics'             => array( 'Marketing analytics: scattered data turned into a clear trend through a lens', 'Analítica de marketing: datos dispersos que una lupa convierte en una tendencia clara' ),
 		'ai-assistants'         => array( 'Custom AI assistants: scattered messages processed into organized, actionable outputs', 'Asistentes de IA a medida: mensajes dispersos procesados en resultados ordenados y accionables' ),
 		'marketing-automation'  => array( 'Marketing automation: tools like Google, Meta, Slack and Shopify connected through one hub', 'Automatización de marketing: herramientas como Google, Meta, Slack y Shopify conectadas en un solo centro' ),
@@ -271,6 +283,9 @@ function flmm_mig_redirects() {
 		'blog/terminos-marketing-ia-2026'                             => '/es/blog/terminos-marketing-ia-2026/',
 		'blog/category/ai-performance-marketing'                      => '/blog/category/performance/',
 		'blog/category/marketing-strategy-ai'                         => '/blog/category/aeo/',
+		// Growth hacking pasó a llamarse Growth Marketing (diciembre 2026).
+		'growth-hacking'                                              => '/growth-marketing/',
+		'es/estrategias-growth-hacking'                               => '/es/estrategias-growth-marketing/',
 	);
 }
 

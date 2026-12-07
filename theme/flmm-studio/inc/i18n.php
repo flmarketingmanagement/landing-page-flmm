@@ -66,6 +66,12 @@ function flmm_strings() {
 		'Send'                               => 'Enviar',
 		'or reach me by'                     => 'o escríbeme por',
 		'We use your details only to reply to your message. See our' => 'Usamos tus datos solo para responder tu mensaje. Revisa nuestra',
+		// Visibilidad en IA: formulario del reporte gratis.
+		'Free report' => 'Reporte gratis',
+		'See how ChatGPT sees you' => 'Descubre cómo te ve ChatGPT',
+		'Tell us your brand and two competitors. We check how ChatGPT, Gemini and Claude answer about your category and send you a report with your share of voice.' => 'Cuéntanos tu marca y dos competidores. Revisamos cómo responden ChatGPT, Gemini y Claude sobre tu categoría y te enviamos un reporte con tu share of voice.',
+		'Get your free report in less than 6 hours' => 'Recibe tu reporte gratis en menos de 6 horas',
+		'We use your details only to prepare and send your report. See our' => 'Usamos tus datos solo para preparar y enviarte el reporte. Revisa nuestra',
 		'privacy policy' => 'política de privacidad',
 		'Talk to our agent, Marky Digital, to learn more about what we do.' => 'Habla con nuestro agente, Marky Digital, para conocer más a fondo lo que hacemos.',
 		'Mail'                               => 'Mail',

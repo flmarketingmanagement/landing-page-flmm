@@ -13,7 +13,7 @@ def pair(t):
     return {'es': t[0], 'en': t[1]}
 
 import html
-KEEP = ('performance-marketing', 'seo-aeo', 'growth-hacking')
+KEEP = ('performance-marketing', 'seo-aeo', 'growth-marketing')
 def nm(s, i, cap=False):
     v = re.sub('<[^>]+>', '', html.unescape(s['name'][i]))
     if cap: return v[0].upper() + v[1:]
@@ -68,6 +68,16 @@ for s in S:
                 sv['headings'][k] = pair(o['h_' + k])
         if o.get('ref'):
             sv['ref'] = {'label': pair(o['ref'][0]), 'url': o['ref'][1]}
+        if o.get('extra'):
+            # Secciones cortas propias del servicio (etiqueta, H2, párrafo y botón opcional).
+            # En el párrafo, {svc:slug} se cambia por la URL del servicio en cada idioma.
+            sv['extra'] = [{'label': pair(e['label']), 'h2': pair(e['h2']), 'p': pair(e['p']),
+                            'cta': ({'label': pair(e['cta'][0]), 'target': e['cta'][1]} if e.get('cta') else None)}
+                           for e in o['extra']]
+        if o.get('final'):
+            sv['final'] = {k: pair(v) for k, v in o['final'].items()}
+        if o.get('form'):
+            sv['form'] = {k: pair(v) for k, v in o['form'].items()}
         if o.get('guide'):
             g = o['guide']
             sv['guide'] = {'label': pair(g['label']), 'h2': pair(g['h2']), 'intro': pair(g['intro']),
@@ -89,9 +99,10 @@ home = {
         {'slug': 'performance-marketing', 'name': same('Performance Marketing'), 'text': t('t14'), 'tags': [same('Google'), same('Meta'), same('TikTok'), same('LinkedIn'), same('ChatGPT Ads'), {'es': 'y más', 'en': 'and more'}]},
         {'slug': 'seo-aeo', 'name': same('SEO + AEO'), 'text': t('t15'), 'tags': [t('t31'), t('t32')]},
         {'slug': 'aeo-content', 'name': t('t16'), 'text': t('t17'), 'tags': [same('ChatGPT'), same('Gemini'), same('Perplexity')]},
+        {'slug': 'ai-visibility', 'name': {'es': 'Visibilidad en IA', 'en': 'AI visibility'}, 'text': {'es': 'Medimos cómo te nombran ChatGPT, Gemini, Claude y Perplexity frente a tu competencia, con nuestra herramienta Salience.', 'en': 'We measure how ChatGPT, Gemini, Claude and Perplexity mention you compared with your competitors, with our Salience tool.'}, 'tags': [same('Salience'), same('Share of voice'), same('LLMs')]},
         {'slug': 'design-branding', 'name': t('t18'), 'text': t('t19'), 'tags': [t('t33'), same('Video'), t('t34')]},
         {'slug': 'website', 'name': t('t20'), 'text': t('t21'), 'tags': [same('Shopify'), same('Wix'), same('WordPress')]},
-        {'slug': 'growth-hacking', 'name': same('Growth Hacking'), 'text': t('t22'), 'tags': [t('t35'), t('t36')]},
+        {'slug': 'growth-marketing', 'name': same('Growth Marketing'), 'text': t('t22'), 'tags': [t('t35'), t('t36')]},
         {'slug': 'analytics', 'name': t('t23'), 'text': t('t24'), 'tags': [same('GA4'), same('GTM'), same('Dashboards')]},
         {'slug': 'ai-assistants', 'name': t('t25'), 'text': t('t26'), 'tags': [t('t37'), t('t38')]},
         {'slug': 'marketing-automation', 'name': t('t27'), 'text': t('t28'), 'tags': [same('CRM'), same('Email'), t('t39')]},
@@ -107,6 +118,16 @@ home = {
     'results': {'label': t('t61'), 'title': t('t62'), 'text': t('t63'), 'stats': [
         {'value': same('14+'), 'text': t('t64')}, {'value': same('17+'), 'text': t('t65')},
         {'value': same('Effie'), 'text': t('t66')}, {'value': same('PCM®'), 'text': same('Professional Certified Marketer, AMA')}]},
+}
+# Bloque de visibilidad en IA (lead magnet) entre servicios y plataformas.
+home['ai'] = {
+    'slug': 'ai-visibility',
+    'label': {'es': 'Visibilidad en IA', 'en': 'AI visibility'},
+    'title': {'es': 'Descubre cómo te ve ChatGPT.', 'en': 'See how ChatGPT sees you.'},
+    'text': {'es': 'Analizamos tu marca y dos competidores en ChatGPT, Gemini y Claude con Salience, nuestra herramienta de share of voice en LLMs. Recibe tu reporte gratis en menos de 6 horas.',
+             'en': 'We analyze your brand and two competitors in ChatGPT, Gemini and Claude with Salience, our LLM share of voice tool. Get your free report in less than 6 hours.'},
+    'cta1': {'es': 'Quiero mi reporte gratis', 'en': 'Get my free report'},
+    'cta2': {'es': 'Ver el servicio', 'en': 'See the service'},
 }
 # SEO: palabra clave del home (agencia de marketing digital) en el texto de servicios.
 home['services']['text'] = {

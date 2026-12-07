@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.3.6
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,12 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.0 =
+* Nueva página de servicio Visibilidad en IA (/ai-visibility/ y /es/visibilidad-en-ia/) con el formulario "Descubre cómo te ve ChatGPT" (endpoint flmm/v1/ai-report: POST JSON al webhook de n8n flmm-visibilidad-ia-lead, éxito solo con 200, aviso por email y campo antispam), llamado final a agendar la auditoría y bloque en la home.
+* Performance marketing: ChatGPT Ads. Analítica: medición server-side. SEO + AEO y Contenido AEO enlazan a Visibilidad en IA.
+* Growth hacking pasa a Growth Marketing (/growth-marketing/ y /es/estrategias-growth-marketing/, con 301 desde los slugs anteriores).
+* Ajustes: webhook del reporte de IA y link de agenda.
 
 = 1.3.6 =
 * Blog desde noticias: el validador compara el slug con la keyword sin tildes (antes fallaba con keywords en español como "actualización").

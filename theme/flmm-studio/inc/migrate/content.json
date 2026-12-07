@@ -267,7 +267,7 @@
    "rel": [
     "performance-marketing",
     "analytics",
-    "growth-hacking"
+    "growth-marketing"
    ],
    "kw": {
     "es": "estrategia de marketing digital",
@@ -360,8 +360,8 @@
       "en": "Campaign management"
      },
      "text": {
-      "es": "Google Ads, Meta, TikTok, LinkedIn y YouTube.",
-      "en": "Google Ads, Meta, TikTok, LinkedIn and YouTube."
+      "es": "Google Ads, Meta, TikTok, LinkedIn, YouTube y ChatGPT Ads.",
+      "en": "Google Ads, Meta, TikTok, LinkedIn, YouTube and ChatGPT Ads."
      }
     },
     {
@@ -416,8 +416,8 @@
       "en": "Which platforms do you work with?"
      },
      "a": {
-      "es": "Gestionamos campañas en Google Ads, Meta (Facebook e Instagram), TikTok, LinkedIn y YouTube. Elegimos la combinación según tu público, tu producto, tu ticket promedio y tu objetivo de negocio, y la ajustamos con datos a medida que vemos qué canal genera mejores resultados.",
-      "en": "We manage campaigns on Google Ads, Meta (Facebook and Instagram), TikTok, LinkedIn and YouTube. We choose the mix based on your audience, product, average order value and business goal, and we adjust it with data as we learn which channel delivers the best results."
+      "es": "Gestionamos campañas en Google Ads, Meta (Facebook e Instagram), TikTok, LinkedIn, YouTube y ChatGPT Ads. Elegimos la combinación según tu público, tu producto, tu ticket promedio y tu objetivo de negocio, y la ajustamos con datos a medida que vemos qué canal genera mejores resultados.",
+      "en": "We manage campaigns on Google Ads, Meta (Facebook and Instagram), TikTok, LinkedIn, YouTube and ChatGPT Ads. We choose the mix based on your audience, product, average order value and business goal, and we adjust it with data as we learn which channel delivers the best results."
      }
     },
     {
@@ -597,12 +597,29 @@
    "rel": [
     "analytics",
     "seo-aeo",
-    "growth-hacking"
+    "growth-marketing"
    ],
    "kw": {
     "es": "agencia de performance marketing",
     "en": "performance marketing agency"
    },
+   "extra": [
+    {
+     "label": {
+      "es": "Nuevo canal",
+      "en": "New channel"
+     },
+     "h2": {
+      "es": "ChatGPT Ads: anuncios dentro de las respuestas de ChatGPT",
+      "en": "ChatGPT Ads: ads inside ChatGPT answers"
+     },
+     "p": {
+      "es": "Sumamos ChatGPT Ads a Meta, Google, TikTok y YouTube. Son anuncios que aparecen dentro de las respuestas de ChatGPT, para marcas que quieren estar donde la gente ya hace sus preguntas antes de comprar. Los planificamos y medimos con los mismos criterios de ventas, CPA y ROAS que el resto de tus campañas.",
+      "en": "We now add ChatGPT Ads to Meta, Google, TikTok and YouTube. These ads appear inside ChatGPT answers, for brands that want to be where people already ask their questions before they buy. We plan and measure them with the same sales, CPA and ROAS criteria as the rest of your campaigns."
+     },
+     "cta": null
+    }
+   ],
    "guide": {
     "label": {
      "es": "Cómo elegir",
@@ -996,13 +1013,36 @@
    ],
    "rel": [
     "aeo-content",
-    "analytics",
-    "website"
+    "ai-visibility",
+    "analytics"
    ],
    "kw": {
     "es": "servicios de AEO y SEO",
     "en": "SEO and AEO services"
    },
+   "extra": [
+    {
+     "label": {
+      "es": "Visibilidad en IA",
+      "en": "AI visibility"
+     },
+     "h2": {
+      "es": "¿Cómo te ven hoy ChatGPT, Gemini y Claude?",
+      "en": "How do ChatGPT, Gemini and Claude see you today?"
+     },
+     "p": {
+      "es": "Antes de optimizar conviene medir. Con nuestra <a href=\"{svc:ai-visibility}\">auditoría de visibilidad en IA</a> ves cómo te nombran ChatGPT, Gemini, Claude y Perplexity frente a tu competencia y en qué temas no apareces. Puedes empezar con un reporte gratis de tu marca y dos competidores.",
+      "en": "Measure before you optimize. Our <a href=\"{svc:ai-visibility}\">AI visibility audit</a> shows how ChatGPT, Gemini, Claude and Perplexity mention you compared with your competitors, and the topics where you are missing. You can start with a free report on your brand and two competitors."
+     },
+     "cta": {
+      "label": {
+       "es": "Descubre cómo te ve ChatGPT",
+       "en": "See how ChatGPT sees you"
+      },
+      "target": "ai-visibility#report"
+     }
+    }
+   ],
    "guide": {
     "label": {
      "es": "Primeros meses",
@@ -1326,13 +1366,36 @@
    ],
    "rel": [
     "seo-aeo",
-    "design-branding",
-    "consulting"
+    "ai-visibility",
+    "design-branding"
    ],
    "kw": {
     "es": "contenido AEO",
     "en": "AEO content"
    },
+   "extra": [
+    {
+     "label": {
+      "es": "Medición",
+      "en": "Measurement"
+     },
+     "h2": {
+      "es": "¿Cómo saber si tu contenido AEO funciona?",
+      "en": "How do you know your AEO content works?"
+     },
+     "p": {
+      "es": "El contenido AEO se evalúa por si los asistentes de IA te mencionan y te citan. Con nuestra <a href=\"{svc:ai-visibility}\">auditoría de visibilidad en IA</a> medimos tu share of voice en ChatGPT, Gemini, Claude y Perplexity antes y después de publicar, frente a tus competidores.",
+      "en": "AEO content is judged by whether AI assistants mention and cite you. With our <a href=\"{svc:ai-visibility}\">AI visibility audit</a> we measure your share of voice in ChatGPT, Gemini, Claude and Perplexity before and after you publish, compared with your competitors."
+     },
+     "cta": {
+      "label": {
+       "es": "Descubre cómo te ve ChatGPT",
+       "en": "See how ChatGPT sees you"
+      },
+      "target": "ai-visibility#report"
+     }
+    }
+   ],
    "guide": {
     "label": {
      "es": "Buenas prácticas",
@@ -1375,6 +1438,367 @@
       "p": {
        "es": "El error más común es reescribir artículos antiguos con más palabras clave y llamarlo AEO. Otros son esconder las respuestas en imágenes o acordeones que no cargan en el HTML, publicar sin un autor identificado y crear decenas de páginas de preguntas frecuentes con poco fondo. El contenido AEO funciona mejor como un conjunto más pequeño de páginas completas y bien mantenidas, que actualizas cuando cambia tu oferta.",
        "en": "The most common mistake is rewriting old blog posts with more keywords and calling it AEO. Others include hiding answers inside images or accordions that do not load in the HTML, publishing without a named author and creating dozens of thin FAQ pages. AEO content works better as a smaller set of complete, well-maintained pages that you update whenever your offer, pricing or services change."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ai-visibility",
+   "n": "05",
+   "name": {
+    "es": "Visibilidad en IA",
+    "en": "AI visibility"
+   },
+   "title": {
+    "es": "Visibilidad en IA: cómo te ve ChatGPT | FL Marketing",
+    "en": "AI Visibility: How ChatGPT Sees Your Brand | FL Marketing"
+   },
+   "desc": {
+    "es": "Visibilidad en IA: medimos cómo aparece tu marca en ChatGPT, Gemini, Claude y Perplexity frente a tu competencia. Pide gratis tu reporte de share of voice.",
+    "en": "AI visibility audit: we measure how your brand shows up in ChatGPT, Gemini, Claude and Perplexity against competitors. Get your free share of voice report."
+   },
+   "h1": {
+    "es": "Visibilidad en IA: cómo te ven ChatGPT, Gemini y Claude",
+    "en": "AI visibility: how ChatGPT, Gemini and Claude see your brand"
+   },
+   "lead": {
+    "es": "La visibilidad en IA mide cómo aparece tu marca en las respuestas de ChatGPT, Gemini, Claude y Perplexity frente a tu competencia. La medimos con Salience, nuestra herramienta de share of voice en LLMs: vemos en qué preguntas te nombran, a quién recomiendan en tu lugar y qué contenido necesitas para aparecer.",
+    "en": "AI visibility measures how your brand shows up in answers from ChatGPT, Gemini, Claude and Perplexity compared with your competitors. We measure it with Salience, our LLM share of voice tool: we see which questions mention you, who gets recommended instead of you and what content you need to show up."
+   },
+   "inc": [
+    {
+     "title": {
+      "es": "Auditoría de visibilidad",
+      "en": "AI visibility audit"
+     },
+     "text": {
+      "es": "Cómo responden ChatGPT, Gemini, Claude y Perplexity sobre tu categoría.",
+      "en": "How ChatGPT, Gemini, Claude and Perplexity answer about your category."
+     }
+    },
+    {
+     "title": {
+      "es": "Competidores que te reemplazan",
+      "en": "Competitors named instead of you"
+     },
+     "text": {
+      "es": "Qué marcas recomiendan los asistentes donde deberías aparecer tú.",
+      "en": "Which brands assistants recommend where you should appear."
+     }
+    },
+    {
+     "title": {
+      "es": "Temas donde no apareces",
+      "en": "Topics where you are missing"
+     },
+     "text": {
+      "es": "Preguntas de tu rubro en las que tu marca no figura.",
+      "en": "Questions in your category where your brand is absent."
+     }
+    },
+    {
+     "title": {
+      "es": "Plan de contenido AEO",
+      "en": "AEO content plan"
+     },
+     "text": {
+      "es": "Qué páginas crear o mejorar para que la IA te mencione.",
+      "en": "Which pages to create or improve so AI mentions you."
+     }
+    }
+   ],
+   "who": [
+    {
+     "es": "Marcas que quieren saber si la IA las recomienda.",
+     "en": "Brands that want to know whether AI recommends them."
+    },
+    {
+     "es": "Empresas que ven a sus competidores en respuestas de IA y no a sí mismas.",
+     "en": "Companies that see competitors in AI answers, but not themselves."
+    },
+    {
+     "es": "Equipos que necesitan medir el resultado de su contenido AEO.",
+     "en": "Teams that need to measure the results of their AEO content."
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "es": "¿Qué es la visibilidad en IA?",
+      "en": "What is AI visibility?"
+     },
+     "a": {
+      "es": "Es la presencia de tu marca en las respuestas que dan los asistentes de IA, como ChatGPT, Gemini, Claude y Perplexity, cuando alguien pregunta por tu categoría. Se mide con el share of voice: en cuántas respuestas apareces frente a tus competidores, en qué temas y con qué descripción de tu marca.",
+      "en": "It is your brand’s presence in the answers that AI assistants such as ChatGPT, Gemini, Claude and Perplexity give when someone asks about your category. It is measured with share of voice: how many answers mention you compared with your competitors, on which topics and with what description of your brand."
+     }
+    },
+    {
+     "q": {
+      "es": "¿Qué incluye el reporte gratis?",
+      "en": "What does the free report include?"
+     },
+     "a": {
+      "es": "El reporte gratis muestra cómo te nombran ChatGPT, Gemini y Claude frente a los dos competidores que nos indiques, en preguntas típicas de tu categoría. Lo preparamos con Salience y te llega por email en menos de 6 horas. La auditoría completa suma Perplexity, más preguntas por tema y un plan de contenido AEO.",
+      "en": "The free report shows how ChatGPT, Gemini and Claude mention you compared with the two competitors you choose, for typical questions in your category. We prepare it with Salience and it reaches your inbox in less than 6 hours. The full audit adds Perplexity, more questions per topic and an AEO content plan."
+     }
+    },
+    {
+     "q": {
+      "es": "¿En qué se diferencia la visibilidad en IA del SEO?",
+      "en": "How is AI visibility different from SEO?"
+     },
+     "a": {
+      "es": "El SEO mide tu posición en los resultados de Google. La visibilidad en IA mide si los asistentes te nombran o te recomiendan dentro de su respuesta, donde suelen aparecer pocas marcas. Ambas se complementan: un buen SEO ayuda, pero la IA también pesa la claridad de tu contenido y lo que otras fuentes dicen de ti.",
+      "en": "SEO measures where you rank in Google results. AI visibility measures whether assistants name or recommend you inside their answer, where only a few brands usually appear. The two work together: good SEO helps, but AI also weighs how clear your content is and what other sources say about your brand."
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cómo se mejora la visibilidad en IA?",
+      "en": "How do you improve AI visibility?"
+     },
+     "a": {
+      "es": "Con contenido AEO que responda de forma directa las preguntas de tu categoría, datos de marca consistentes en tu sitio y en otras fuentes, y menciones en publicaciones relevantes. La auditoría te dice por dónde empezar: qué temas faltan, qué competidores te reemplazan y qué páginas conviene crear o mejorar primero.",
+      "en": "With AEO content that answers your category’s questions directly, consistent brand facts on your site and other sources, and mentions in relevant publications. The audit tells you where to start: which topics are missing, which competitors replace you and which pages you should create or improve first."
+     }
+    }
+   ],
+   "cmp": {
+    "title": {
+     "es": "¿Ranking en Google o visibilidad en IA?",
+     "en": "Google rankings or AI visibility?"
+    },
+    "col1": {
+     "es": "Ranking en Google",
+     "en": "Google rankings"
+    },
+    "col2": {
+     "es": "Visibilidad en IA",
+     "en": "AI visibility"
+    },
+    "rows": [
+     {
+      "label": {
+       "es": "Qué mide",
+       "en": "What it measures"
+      },
+      "c1": {
+       "es": "La posición de tus páginas en los resultados",
+       "en": "Where your pages rank in search results"
+      },
+      "c2": {
+       "es": "Si los asistentes nombran o citan tu marca",
+       "en": "Whether assistants name or cite your brand"
+      }
+     },
+     {
+      "label": {
+       "es": "Unidad de análisis",
+       "en": "Unit of analysis"
+      },
+      "c1": {
+       "es": "Palabras clave",
+       "en": "Keywords"
+      },
+      "c2": {
+       "es": "Preguntas y temas",
+       "en": "Questions and topics"
+      }
+     },
+     {
+      "label": {
+       "es": "Competencia",
+       "en": "Competition"
+      },
+      "c1": {
+       "es": "Diez resultados por página",
+       "en": "Ten results per page"
+      },
+      "c2": {
+       "es": "Pocas marcas por respuesta",
+       "en": "A few brands per answer"
+      }
+     },
+     {
+      "label": {
+       "es": "Cómo se mejora",
+       "en": "How to improve it"
+      },
+      "c1": {
+       "es": "SEO técnico, contenido y enlaces",
+       "en": "Technical SEO, content and links"
+      },
+      "c2": {
+       "es": "Contenido AEO, datos consistentes y menciones",
+       "en": "AEO content, consistent facts and mentions"
+      }
+     }
+    ]
+   },
+   "defs": [
+    {
+     "term": {
+      "es": "Share of voice en LLMs",
+      "en": "LLM share of voice"
+     },
+     "def": {
+      "es": "Parte de las respuestas de un modelo de lenguaje sobre tu categoría en las que aparece tu marca, comparada con tus competidores.",
+      "en": "The share of a language model’s answers about your category that mention your brand, compared with your competitors."
+     }
+    },
+    {
+     "term": {
+      "es": "Salience",
+      "en": "Salience"
+     },
+     "def": {
+      "es": "Nuestra herramienta para medir cómo aparece una marca en ChatGPT, Gemini, Claude y Perplexity frente a su competencia.",
+      "en": "Our tool to measure how a brand shows up in ChatGPT, Gemini, Claude and Perplexity compared with its competitors."
+     }
+    },
+    {
+     "term": {
+      "es": "Mención y cita",
+      "en": "Mention and citation"
+     },
+     "def": {
+      "es": "Una mención es cuando el asistente nombra tu marca; una cita es cuando además enlaza tu sitio como fuente.",
+      "en": "A mention is when the assistant names your brand; a citation is when it also links to your site as a source."
+     }
+    }
+   ],
+   "ref": {
+    "label": {
+     "es": "Google: funciones de IA y tu sitio web",
+     "en": "Google: AI features and your website"
+    },
+    "url": "https://developers.google.com/search/docs/appearance/ai-features"
+   },
+   "headings": {
+    "inc": {
+     "es": "¿Qué incluye nuestra auditoría de visibilidad en IA?",
+     "en": "What does our AI visibility audit include?"
+    },
+    "defs": {
+     "es": "Conceptos clave de visibilidad en IA",
+     "en": "AI visibility: key concepts"
+    },
+    "method": {
+     "es": "¿Cómo funciona nuestro proceso de visibilidad en IA?",
+     "en": "How does our AI visibility process work?"
+    },
+    "who": {
+     "es": "¿Para quién es el servicio de visibilidad en IA?",
+     "en": "Who is our AI visibility service for?"
+    },
+    "why": {
+     "es": "¿Por qué elegirnos para visibilidad en IA?",
+     "en": "Why choose us for AI visibility?"
+    },
+    "faq": {
+     "es": "Visibilidad en IA: preguntas frecuentes",
+     "en": "AI visibility: frequently asked questions"
+    }
+   },
+   "testi": null,
+   "team": [
+    "Antonio Araya",
+    "Daniel Mansutti",
+    "Felipe Ríos Barraza"
+   ],
+   "rel": [
+    "aeo-content",
+    "seo-aeo",
+    "analytics"
+   ],
+   "kw": {
+    "es": "visibilidad en IA",
+    "en": "AI visibility"
+   },
+   "extra": [
+    {
+     "label": {
+      "es": "Siguiente paso",
+      "en": "Next step"
+     },
+     "h2": {
+      "es": "Del diagnóstico al contenido AEO",
+      "en": "From diagnosis to AEO content"
+     },
+     "p": {
+      "es": "La auditoría te dice dónde no apareces; el <a href=\"{svc:aeo-content}\">contenido AEO</a> es lo que lo cambia. Con el plan en la mano, creamos o mejoramos las páginas que responden las preguntas de tu categoría y reforzamos tu presencia con <a href=\"{svc:seo-aeo}\">SEO + AEO</a>. Después medimos de nuevo con Salience.",
+      "en": "The audit shows where you are missing; <a href=\"{svc:aeo-content}\">AEO content</a> is what changes it. With the plan in hand, we create or improve the pages that answer your category’s questions and strengthen your presence with <a href=\"{svc:seo-aeo}\">SEO + AEO</a>. Then we measure again with Salience."
+     },
+     "cta": null
+    }
+   ],
+   "final": {
+    "label": {
+     "es": "Auditoría completa",
+     "en": "Full audit"
+    },
+    "h2": {
+     "es": "¿Quieres el análisis completo de tu marca?",
+     "en": "Want the full analysis of your brand?"
+    },
+    "text": {
+     "es": "La auditoría completa suma Perplexity, más preguntas por tema y un plan de contenido AEO priorizado. Agenda una llamada y revisamos juntos tus resultados.",
+     "en": "The full audit adds Perplexity, more questions per topic and a prioritized AEO content plan. Book a call and we will review your results together."
+    },
+    "button": {
+     "es": "Agenda la auditoría completa",
+     "en": "Book the full audit"
+    }
+   },
+   "form": {
+    "button": {
+     "es": "Descubre cómo te ve ChatGPT",
+     "en": "See how ChatGPT sees you"
+    }
+   },
+   "guide": {
+    "label": {
+     "es": "Cómo funciona",
+     "en": "How it works"
+    },
+    "h2": {
+     "es": "¿Cómo medimos la visibilidad en IA de tu marca?",
+     "en": "How do we measure your brand’s AI visibility?"
+    },
+    "intro": {
+     "es": "Los asistentes de IA no muestran una lista de diez resultados: responden con unas pocas marcas y explican por qué las eligen. Por eso medir la visibilidad en IA requiere otro método que el SEO clásico. Con Salience hacemos las mismas preguntas que haría un comprador, en varios modelos, y comparamos qué marcas aparecen, en qué orden y con qué argumentos. El resultado es un mapa claro de dónde está tu marca hoy y qué conviene hacer primero.",
+     "en": "AI assistants do not show a list of ten results: they answer with a few brands and explain why they chose them. That is why measuring AI visibility needs a different method from classic SEO. With Salience we ask the same questions a buyer would ask, across several models, and compare which brands appear, in what order and with what arguments. The result is a clear map of where your brand stands today and what to do first."
+    },
+    "items": [
+     {
+      "h": {
+       "es": "Las preguntas de tu categoría",
+       "en": "Your category’s questions"
+      },
+      "p": {
+       "es": "Partimos de las preguntas que hace tu cliente antes de comprar: comparaciones, recomendaciones, alternativas y problemas que resuelve tu producto. Las agrupamos por tema y por etapa de compra, y las adaptamos a tu mercado y a tu idioma. Así el resultado refleja lo que ve tu cliente cuando pregunta, no solo lo que aparece cuando alguien escribe el nombre de tu marca.",
+       "en": "We start from the questions your customers ask before they buy: comparisons, recommendations, alternatives and the problems your product solves. We group them by topic and buying stage, and adapt them to your market and language. That way the result reflects what your customers see when they ask, not only what appears when someone types your brand name."
+      }
+     },
+     {
+      "h": {
+       "es": "Share of voice frente a tus competidores",
+       "en": "Share of voice against your competitors"
+      },
+      "p": {
+       "es": "Cada respuesta se analiza para saber si tu marca aparece, en qué posición, junto a qué competidores y con qué descripción. El share of voice resume en qué parte de las respuestas te nombran frente a las marcas que elegiste comparar. También marcamos cuando un asistente describe tu oferta de forma incorrecta, porque ese error suele repetirse en otras respuestas.",
+       "en": "Each answer is analyzed to see whether your brand appears, in what position, next to which competitors and with what description. Share of voice sums up how many answers mention you compared with the brands you chose to compare. We also flag when an assistant describes your offer incorrectly, because that error tends to repeat across other answers."
+      }
+     },
+     {
+      "h": {
+       "es": "Del reporte al plan de contenido",
+       "en": "From report to content plan"
+      },
+      "p": {
+       "es": "Con los temas donde no apareces y los competidores que te reemplazan armamos un plan de contenido AEO: páginas nuevas, mejoras a las existentes y fuentes externas donde conviene estar. Después volvemos a medir con las mismas preguntas para ver qué cambió, de modo que cada ajuste se compara contra el mismo punto de partida. Así la presencia de tu marca en la IA deja de ser una impresión y pasa a ser un número que puedes seguir mes a mes.",
+       "en": "With the topics where you are missing and the competitors that replace you, we build an AEO content plan: new pages, improvements to existing ones and outside sources where you should be present. Then we measure again with the same questions to see what changed, so every adjustment is compared against the same starting point. That way your brand’s presence in AI answers stops being a hunch and becomes a number you can track month after month."
       }
      }
     ]
@@ -2021,27 +2445,27 @@
    }
   },
   {
-   "slug": "growth-hacking",
+   "slug": "growth-marketing",
    "n": "07",
    "name": {
-    "es": "Growth Hacking",
-    "en": "Growth Hacking"
+    "es": "Growth Marketing",
+    "en": "Growth Marketing"
    },
    "title": {
-    "es": "Growth hacking: experimentos que escalan | FL Marketing",
-    "en": "Growth Hacking: Experiments That Scale | FL Marketing"
+    "es": "Growth marketing: experimentos que escalan | FL Marketing",
+    "en": "Growth Marketing: Experiments That Scale | FL Marketing"
    },
    "desc": {
-    "es": "Growth hacking para marcas que buscan crecer de forma medible: experimentos priorizados, pruebas A/B y retención para escalar solo lo que funciona. Empieza hoy.",
-    "en": "Growth hacking for brands that want measurable growth: prioritized experiments, A/B tests and retention work that scale only what works. Start testing today."
+    "es": "Growth marketing para marcas que quieren crecer de forma medible: experimentos priorizados, pruebas A/B y retención para escalar lo que funciona. Empieza hoy.",
+    "en": "Growth marketing for brands that want measurable growth: prioritized experiments, A/B tests and retention work that scale only what works. Start testing today."
    },
    "h1": {
-    "es": "Growth hacking con datos y experimentación",
-    "en": "Growth hacking powered by data and experimentation"
+    "es": "Growth marketing con datos y experimentación",
+    "en": "Growth marketing powered by data and experimentation"
    },
    "lead": {
-    "es": "El growth hacking es un método para crecer más rápido probando ideas de adquisición, activación y retención de forma sistemática. Diseñamos experimentos, medimos su impacto y escalamos solo lo que demuestra resultados, combinando marketing, producto y datos en un mismo proceso que tu equipo puede sostener.",
-    "en": "Growth hacking is a method to grow faster by systematically testing acquisition, activation and retention ideas. We design experiments, measure their impact and scale only what proves results, combining marketing, product and data in a single process your team can keep running."
+    "es": "El growth marketing es un método para crecer más rápido probando ideas de adquisición, activación y retención de forma sistemática. Diseñamos experimentos, medimos su impacto y escalamos solo lo que demuestra resultados, combinando marketing, producto y datos en un mismo proceso que tu equipo puede sostener.",
+    "en": "Growth marketing is a method to grow faster by systematically testing acquisition, activation and retention ideas. We design experiments, measure their impact and scale only what proves results, combining marketing, product and data in a single process your team can keep running."
    },
    "inc": [
     {
@@ -2102,8 +2526,8 @@
    "faq": [
     {
      "q": {
-      "es": "¿Qué es el growth hacking?",
-      "en": "What is growth hacking?"
+      "es": "¿Qué es el growth marketing?",
+      "en": "What is growth marketing?"
      },
      "a": {
       "es": "Es un enfoque de crecimiento basado en experimentos rápidos y medibles a lo largo de todo el funnel: adquisición, activación, retención y recomendación. En lugar de apostar todo a una sola campaña, se prueban muchas ideas pequeñas, se miden con datos y se escalan solo las que funcionan.",
@@ -2116,8 +2540,8 @@
       "en": "How is it different from traditional marketing?"
      },
      "a": {
-      "es": "El marketing tradicional suele planificar campañas largas con un presupuesto fijo. El growth hacking trabaja en ciclos cortos de prueba y aprendizaje, usa datos para decidir dónde invertir y abarca también el producto, el onboarding y la retención, no solo la publicidad.",
-      "en": "Traditional marketing usually plans long campaigns with a fixed budget. Growth hacking works in short test-and-learn cycles, uses data to decide where to invest, and also covers product, onboarding and retention, not just advertising. The goal is sustainable growth, not a one-time spike in traffic."
+      "es": "El marketing tradicional suele planificar campañas largas con un presupuesto fijo. El growth marketing trabaja en ciclos cortos de prueba y aprendizaje, usa datos para decidir dónde invertir y abarca también el producto, el onboarding y la retención, no solo la publicidad.",
+      "en": "Traditional marketing usually plans long campaigns with a fixed budget. Growth marketing works in short test-and-learn cycles, uses data to decide where to invest, and also covers product, onboarding and retention, not just advertising. The goal is sustainable growth, not a one-time spike in traffic."
      }
     },
     {
@@ -2132,8 +2556,8 @@
     },
     {
      "q": {
-      "es": "¿El growth hacking sirve para empresas B2B?",
-      "en": "Does growth hacking work for B2B companies?"
+      "es": "¿El growth marketing sirve para empresas B2B?",
+      "en": "Does growth marketing work for B2B companies?"
      },
      "a": {
       "es": "Sí. En B2B los experimentos suelen enfocarse en la generación de leads calificados, la conversión de demos, el onboarding y la retención de cuentas. Los ciclos son más largos, por eso ajustamos las métricas y el volumen de cada prueba a la realidad del negocio.",
@@ -2143,12 +2567,12 @@
    ],
    "cmp": {
     "title": {
-     "es": "Growth hacking vs. marketing tradicional",
-     "en": "Growth hacking vs. traditional marketing"
+     "es": "Growth marketing vs. marketing tradicional",
+     "en": "Growth marketing vs. traditional marketing"
     },
     "col1": {
-     "es": "Growth hacking",
-     "en": "Growth hacking"
+     "es": "Growth marketing",
+     "en": "Growth marketing"
     },
     "col2": {
      "es": "Marketing tradicional",
@@ -2264,28 +2688,28 @@
    },
    "headings": {
     "inc": {
-     "es": "Qué incluye nuestro servicio de growth hacking",
-     "en": "What our growth hacking service includes"
+     "es": "Qué incluye nuestro servicio de growth marketing",
+     "en": "What our growth marketing service includes"
     },
     "defs": {
-     "es": "Conceptos clave de Growth Hacking",
-     "en": "Growth Hacking: key concepts"
+     "es": "Conceptos clave de Growth Marketing",
+     "en": "Growth Marketing: key concepts"
     },
     "method": {
-     "es": "¿Cómo funciona nuestro proceso de Growth Hacking?",
-     "en": "How does our Growth Hacking process work?"
+     "es": "¿Cómo funciona nuestro proceso de Growth Marketing?",
+     "en": "How does our Growth Marketing process work?"
     },
     "who": {
-     "es": "¿Para quién es el servicio de Growth Hacking?",
-     "en": "Who is our Growth Hacking service for?"
+     "es": "¿Para quién es el servicio de Growth Marketing?",
+     "en": "Who is our Growth Marketing service for?"
     },
     "why": {
-     "es": "¿Por qué elegirnos para Growth Hacking?",
-     "en": "Why choose us for Growth Hacking?"
+     "es": "¿Por qué elegirnos para Growth Marketing?",
+     "en": "Why choose us for Growth Marketing?"
     },
     "faq": {
-     "es": "Growth hacking: preguntas frecuentes",
-     "en": "Growth hacking: frequently asked questions"
+     "es": "Growth marketing: preguntas frecuentes",
+     "en": "Growth marketing: frequently asked questions"
     }
    },
    "testi": "carol",
@@ -2300,8 +2724,8 @@
     "marketing-automation"
    ],
    "kw": {
-    "es": "growth hacking",
-    "en": "growth hacking"
+    "es": "growth marketing",
+    "en": "growth marketing"
    },
    "guide": {
     "label": {
@@ -2309,12 +2733,12 @@
      "en": "How it works"
     },
     "h2": {
-     "es": "¿Cómo funciona un programa de growth hacking en la práctica?",
-     "en": "How does a growth hacking program work in practice?"
+     "es": "¿Cómo funciona un programa de growth marketing en la práctica?",
+     "en": "How does a growth marketing program work in practice?"
     },
     "intro": {
-     "es": "El growth hacking tiene menos de trucos ingeniosos y más de ritmo constante: eliges una métrica, pruebas ideas contra ella y te quedas con lo que funciona. El valor viene de correr muchos experimentos de crecimiento pequeños con reglas claras, no de una gran apuesta. Así suele desarrollarse un programa de experimentación, los errores que lo frenan y cómo se conecta con las herramientas que ya usas.",
-     "en": "Growth hacking is less about clever tricks and more about a steady rhythm: pick a metric, test ideas against it and keep what works. The value comes from running many small growth experiments with clear rules, not from one big bet. Here is how an experimentation program usually unfolds, the mistakes that stall it and how it plugs into the tools your team already uses every day."
+     "es": "El growth marketing tiene menos de trucos ingeniosos y más de ritmo constante: eliges una métrica, pruebas ideas contra ella y te quedas con lo que funciona. El valor viene de correr muchos experimentos de crecimiento pequeños con reglas claras, no de una gran apuesta. Así suele desarrollarse un programa de experimentación, los errores que lo frenan y cómo se conecta con las herramientas que ya usas.",
+     "en": "Growth marketing is less about clever tricks and more about a steady rhythm: pick a metric, test ideas against it and keep what works. The value comes from running many small growth experiments with clear rules, not from one big bet. Here is how an experimentation program usually unfolds, the mistakes that stall it and how it plugs into the tools your team already uses every day."
     },
     "items": [
      {
@@ -2380,8 +2804,8 @@
       "en": "Tracking setup"
      },
      "text": {
-      "es": "GA4, GTM, píxeles y conversiones.",
-      "en": "GA4, GTM, pixels and conversions."
+      "es": "GA4, GTM, píxeles, conversiones y medición server-side.",
+      "en": "GA4, GTM, pixels, conversions and server-side tracking."
      }
     },
     {
@@ -2446,8 +2870,8 @@
       "en": "Which tools do you use?"
      },
      "a": {
-      "es": "Trabajamos principalmente con Google Analytics 4, Google Tag Manager, píxeles de plataformas publicitarias y herramientas de dashboards como Looker Studio. Elegimos el stack según tu negocio, tus sistemas actuales y las preguntas que necesitas responder con los datos.",
-      "en": "We mainly work with Google Analytics 4, Google Tag Manager, ad platform pixels and dashboard tools such as Looker Studio. We choose the stack based on your business, your existing systems and the questions you need your data to answer."
+      "es": "Trabajamos principalmente con Google Analytics 4, Google Tag Manager (también en su versión server-side), píxeles y APIs de conversiones de las plataformas publicitarias y dashboards en Looker Studio. Elegimos el stack según tu negocio, tus sistemas actuales y las preguntas que necesitas responder con los datos.",
+      "en": "We mainly work with Google Analytics 4, Google Tag Manager (including server-side), ad platform pixels and conversion APIs, and dashboards in Looker Studio. We choose the stack based on your business, your existing systems and the questions you need your data to answer."
      }
     },
     {
@@ -2626,13 +3050,30 @@
    ],
    "rel": [
     "performance-marketing",
-    "growth-hacking",
+    "growth-marketing",
     "consulting"
    ],
    "kw": {
     "es": "analítica de marketing",
     "en": "marketing analytics"
    },
+   "extra": [
+    {
+     "label": {
+      "es": "Medición server-side",
+      "en": "Server-side tracking"
+     },
+     "h2": {
+      "es": "Medición server-side: datos que no se pierden",
+      "en": "Server-side tracking: data you don’t lose"
+     },
+     "p": {
+      "es": "Sumamos medición server-side: el tracking se envía desde un servidor y no solo desde el navegador del visitante. Configuramos GTM server-side, la Conversions API de Meta y las conversiones mejoradas de Google para que los bloqueadores y los límites a las cookies no borren ventas y leads de tus reportes, siempre respetando el consentimiento de cada visitante.",
+      "en": "We add server-side tracking: data is sent from a server, not only from the visitor’s browser. We set up server-side GTM, the Meta Conversions API and Google enhanced conversions so ad blockers and cookie limits do not erase sales and leads from your reports, always respecting each visitor’s consent."
+     },
+     "cta": null
+    }
+   ],
    "guide": {
     "label": {
      "es": "Plan de medición",
@@ -3276,7 +3717,7 @@
    ],
    "rel": [
     "ai-assistants",
-    "growth-hacking",
+    "growth-marketing",
     "analytics"
    ],
    "kw": {

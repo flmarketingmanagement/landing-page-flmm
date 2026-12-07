@@ -1,4 +1,4 @@
-"""Ajustes SEO (grupo B): website, growth-hacking, analytics, ai-assistants, marketing-automation. Tuplas (ES, EN)."""
+"""Ajustes SEO (grupo B): website, growth-marketing, analytics, ai-assistants, marketing-automation. Tuplas (ES, EN)."""
 
 SEO = {
     'website': dict(
@@ -39,26 +39,26 @@ SEO = {
         ref=None,
     ),
 
-    'growth-hacking': dict(
-        kw=('growth hacking', 'growth hacking'),
-        title=('Growth hacking: experimentos que escalan | FL Marketing',
-               'Growth Hacking: Experiments That Scale | FL Marketing'),
-        desc=('Growth hacking para marcas que buscan crecer de forma medible: experimentos priorizados, pruebas A/B y retención para escalar solo lo que funciona. Empieza hoy.',
-              'Growth hacking for brands that want measurable growth: prioritized experiments, A/B tests and retention work that scale only what works. Start testing today.'),
-        lead=('El growth hacking es un método para crecer más rápido probando ideas de adquisición, activación y retención de forma sistemática. Diseñamos experimentos, medimos su impacto y escalamos solo lo que demuestra resultados, combinando marketing, producto y datos en un mismo proceso que tu equipo puede sostener.',
-              'Growth hacking is a method to grow faster by systematically testing acquisition, activation and retention ideas. We design experiments, measure their impact and scale only what proves results, combining marketing, product and data in a single process your team can keep running.'),
-        h1=('Growth hacking con datos y experimentación',
-            'Growth hacking powered by data and experimentation'),
-        h_inc=('Qué incluye nuestro servicio de growth hacking',
-               'What our growth hacking service includes'),
-        h_faq=('Growth hacking: preguntas frecuentes',
-               'Growth hacking: frequently asked questions'),
+    'growth-marketing': dict(
+        kw=('growth marketing', 'growth marketing'),
+        title=('Growth marketing: experimentos que escalan | FL Marketing',
+               'Growth Marketing: Experiments That Scale | FL Marketing'),
+        desc=('Growth marketing para marcas que quieren crecer de forma medible: experimentos priorizados, pruebas A/B y retención para escalar lo que funciona. Empieza hoy.',
+              'Growth marketing for brands that want measurable growth: prioritized experiments, A/B tests and retention work that scale only what works. Start testing today.'),
+        lead=('El growth marketing es un método para crecer más rápido probando ideas de adquisición, activación y retención de forma sistemática. Diseñamos experimentos, medimos su impacto y escalamos solo lo que demuestra resultados, combinando marketing, producto y datos en un mismo proceso que tu equipo puede sostener.',
+              'Growth marketing is a method to grow faster by systematically testing acquisition, activation and retention ideas. We design experiments, measure their impact and scale only what proves results, combining marketing, product and data in a single process your team can keep running.'),
+        h1=('Growth marketing con datos y experimentación',
+            'Growth marketing powered by data and experimentation'),
+        h_inc=('Qué incluye nuestro servicio de growth marketing',
+               'What our growth marketing service includes'),
+        h_faq=('Growth marketing: preguntas frecuentes',
+               'Growth marketing: frequently asked questions'),
         guide=dict(
             label=('Cómo funciona', 'How it works'),
-            h2=('¿Cómo funciona un programa de growth hacking en la práctica?',
-                'How does a growth hacking program work in practice?'),
-            intro=('El growth hacking tiene menos de trucos ingeniosos y más de ritmo constante: eliges una métrica, pruebas ideas contra ella y te quedas con lo que funciona. El valor viene de correr muchos experimentos de crecimiento pequeños con reglas claras, no de una gran apuesta. Así suele desarrollarse un programa de experimentación, los errores que lo frenan y cómo se conecta con las herramientas que ya usas.',
-                   'Growth hacking is less about clever tricks and more about a steady rhythm: pick a metric, test ideas against it and keep what works. The value comes from running many small growth experiments with clear rules, not from one big bet. Here is how an experimentation program usually unfolds, the mistakes that stall it and how it plugs into the tools your team already uses every day.'),
+            h2=('¿Cómo funciona un programa de growth marketing en la práctica?',
+                'How does a growth marketing program work in practice?'),
+            intro=('El growth marketing tiene menos de trucos ingeniosos y más de ritmo constante: eliges una métrica, pruebas ideas contra ella y te quedas con lo que funciona. El valor viene de correr muchos experimentos de crecimiento pequeños con reglas claras, no de una gran apuesta. Así suele desarrollarse un programa de experimentación, los errores que lo frenan y cómo se conecta con las herramientas que ya usas.',
+                   'Growth marketing is less about clever tricks and more about a steady rhythm: pick a metric, test ideas against it and keep what works. The value comes from running many small growth experiments with clear rules, not from one big bet. Here is how an experimentation program usually unfolds, the mistakes that stall it and how it plugs into the tools your team already uses every day.'),
             items=[
                 ('Los primeros meses',
                  'The first months',
@@ -112,6 +112,13 @@ SEO = {
                  'Traffic and clicks are easy to count; revenue is what matters. Linking GA4 with Google Ads, sending conversions from your CRM back to ad platforms and tracking which leads close lets you see cost per customer, not just cost per click. That is when marketing analytics stops describing the past and starts showing where the next part of your budget should go.'),
             ],
         ),
+        extra=[dict(
+            label=('Medición server-side', 'Server-side tracking'),
+            h2=('Medición server-side: datos que no se pierden',
+                'Server-side tracking: data you don’t lose'),
+            p=('Sumamos medición server-side: el tracking se envía desde un servidor y no solo desde el navegador del visitante. Configuramos GTM server-side, la Conversions API de Meta y las conversiones mejoradas de Google para que los bloqueadores y los límites a las cookies no borren ventas y leads de tus reportes, siempre respetando el consentimiento de cada visitante.',
+               'We add server-side tracking: data is sent from a server, not only from the visitor’s browser. We set up server-side GTM, the Meta Conversions API and Google enhanced conversions so ad blockers and cookie limits do not erase sales and leads from your reports, always respecting each visitor’s consent.'),
+        )],
         ref=None,
     ),
 

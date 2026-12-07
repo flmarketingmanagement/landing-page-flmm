@@ -20,6 +20,8 @@ function flmm_default_options() {
 		'agent_url'   => 'https://t.me/marky_digital_bot?start=web',
 		'linkedin'    => 'https://www.linkedin.com/company/fl-marketing-management/',
 		'instagram'   => 'https://www.instagram.com/flmarketingmanagement/',
+		'report_webhook' => '',
+		'booking_url' => '',
 	);
 }
 
@@ -53,7 +55,7 @@ function flmm_sanitize_options( $input ) {
 	$clean['schema_mode'] = isset( $input['schema_mode'] ) && in_array( $input['schema_mode'], array( 'auto', 'all', 'off' ), true ) ? $input['schema_mode'] : $defaults['schema_mode'];
 	$clean['email']       = isset( $input['email'] ) && is_email( $input['email'] ) ? sanitize_email( $input['email'] ) : $defaults['email'];
 
-	foreach ( array( 'telegram', 'agent_url', 'linkedin', 'instagram' ) as $key ) {
+	foreach ( array( 'telegram', 'agent_url', 'linkedin', 'instagram', 'report_webhook', 'booking_url' ) as $key ) {
 		$clean[ $key ] = isset( $input[ $key ] ) ? esc_url_raw( trim( $input[ $key ] ) ) : $defaults[ $key ];
 	}
 	return $clean;
@@ -136,6 +138,8 @@ function flmm_render_settings_page() {
 				<tr><th scope="row"><label for="flmm-agent">Marky Digital (Agent)</label></th><td><input id="flmm-agent" class="regular-text" name="flmm_options[agent_url]" value="<?php echo esc_attr( $o['agent_url'] ); ?>" placeholder="https://t.me/..."><p class="description">Enlace del agente. Se muestra en la columna Contacto del footer cuando tiene valor.</p></td></tr>
 				<tr><th scope="row"><label for="flmm-linkedin">LinkedIn</label></th><td><input id="flmm-linkedin" class="regular-text" name="flmm_options[linkedin]" value="<?php echo esc_attr( $o['linkedin'] ); ?>"></td></tr>
 				<tr><th scope="row"><label for="flmm-instagram">Instagram</label></th><td><input id="flmm-instagram" class="regular-text" name="flmm_options[instagram]" value="<?php echo esc_attr( $o['instagram'] ); ?>"></td></tr>
+				<tr><th scope="row"><label for="flmm-report-webhook">Webhook del reporte de IA</label></th><td><input id="flmm-report-webhook" class="regular-text" name="flmm_options[report_webhook]" value="<?php echo esc_attr( $o['report_webhook'] ); ?>" placeholder="https://...app.n8n.cloud/webhook/..."><p class="description">Cada envío del formulario "Descubre cómo te ve ChatGPT" se manda aquí por POST (JSON). Si está vacío se usa el de n8n: https://flmarketingmanagement.app.n8n.cloud/webhook/flmm-visibilidad-ia-lead. El aviso por email llega a la casilla de arriba.</p></td></tr>
+				<tr><th scope="row"><label for="flmm-booking">Agenda (auditoría completa)</label></th><td><input id="flmm-booking" class="regular-text" name="flmm_options[booking_url]" value="<?php echo esc_attr( $o['booking_url'] ); ?>" placeholder="https://cal.com/..."><p class="description">Link para agendar la auditoría completa de visibilidad en IA. Si está vacío, el botón lleva al formulario de contacto.</p></td></tr>
 			</table>
 			<?php submit_button(); ?>
 		</form>
