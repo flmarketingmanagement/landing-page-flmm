@@ -7,6 +7,21 @@
 		var msg = form.querySelector( '.flmm-report__msg' );
 		var btn = form.querySelector( 'button[type="submit"]' );
 		var label = btn ? btn.innerHTML : '';
+		var industry = form.elements.rubro;
+		var other = form.elements.rubro_otro;
+
+		// "Otro" muestra el campo para escribir el rubro.
+		if ( industry && other ) {
+			industry.addEventListener( 'change', function () {
+				var isOther = '__otro' === industry.value;
+				other.hidden = ! isOther;
+				if ( isOther ) {
+					other.focus();
+				} else {
+					other.value = '';
+				}
+			} );
+		}
 
 		function fieldLabel( name ) {
 			var wrap = form.querySelector( '[data-field="' + name + '"] > span' );
@@ -35,6 +50,7 @@
 			if ( ! /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test( data.email ) ) { bad.push( 'email' ); }
 			if ( ! data.sitio_web ) { bad.push( 'sitio_web' ); }
 			if ( ! data.consentimiento ) { bad.push( 'consentimiento' ); }
+			if ( industry && '__otro' === industry.value && ! data.rubro ) { bad.push( 'rubro' ); }
 			return bad;
 		}
 
@@ -48,7 +64,7 @@
 				nombre: get( 'nombre' ),
 				email: get( 'email' ),
 				sitio_web: get( 'sitio_web' ),
-				rubro: get( 'rubro' ),
+				rubro: '__otro' === get( 'rubro' ) ? get( 'rubro_otro' ) : get( 'rubro' ),
 				competidor_1: get( 'competidor_1' ),
 				competidor_2: get( 'competidor_2' ),
 				idioma: get( 'idioma' ),
