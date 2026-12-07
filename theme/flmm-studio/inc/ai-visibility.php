@@ -27,9 +27,27 @@ function flmm_report_fields() {
 		'nombre'       => array( 'text', 'Name', 'Nombre', true, 'name' ),
 		'email'        => array( 'email', 'Email', 'Email', true, 'email' ),
 		'sitio_web'    => array( 'text', 'Website', 'Sitio web', true, 'url' ),
-		'rubro'        => array( 'text', 'Category or industry', 'Categoría o rubro', false, 'off' ),
+		'rubro'        => array( 'select', 'Category or industry', 'Categoría o rubro', false, 'off' ),
 		'competidor_1' => array( 'text', 'Competitor 1', 'Competidor 1', false, 'off' ),
 		'competidor_2' => array( 'text', 'Competitor 2', 'Competidor 2', false, 'off' ),
+	);
+}
+
+/**
+ * Opciones de "Categoría o rubro": array( EN, ES ). La última abre un campo para escribir.
+ */
+function flmm_report_industries() {
+	return array(
+		array( 'E-commerce and retail', 'E-commerce y retail' ),
+		array( 'SaaS and software', 'SaaS y software' ),
+		array( 'Professional services (legal, accounting, consulting)', 'Servicios profesionales (legal, contable, consultoría)' ),
+		array( 'Health and wellness', 'Salud y bienestar' ),
+		array( 'Education and training', 'Educación y formación' ),
+		array( 'Tourism, hotels and restaurants', 'Turismo, hoteles y restaurantes' ),
+		array( 'Real estate and construction', 'Inmobiliaria y construcción' ),
+		array( 'Finance and insurance', 'Finanzas y seguros' ),
+		array( 'Manufacturing and industry', 'Industria y manufactura' ),
+		array( 'Marketing and agencies', 'Marketing y agencias' ),
 	);
 }
 
@@ -64,6 +82,9 @@ function flmm_report_texts( $lang ) {
 			? 'Listo, estamos analizando tu marca en ChatGPT, Gemini y Claude. Te llega a tu email en menos de 6 horas.'
 			: 'Done, we are analyzing your brand in ChatGPT, Gemini and Claude. It will reach your inbox in less than 6 hours.',
 		'missing'  => $es ? 'Revisa estos campos:' : 'Please check these fields:',
+		'choose'   => $es ? 'Selecciona una opción' : 'Choose an option',
+		'other'    => $es ? 'Otro' : 'Other',
+		'other_ph' => $es ? 'Escribe tu rubro' : 'Type your industry',
 		'error'    => $es
 			? 'No pudimos enviar tu solicitud. Intenta de nuevo en unos minutos o escríbenos a '
 			: 'We could not send your request. Please try again in a few minutes or email us at ',
@@ -81,6 +102,23 @@ function flmm_report_form_html( $lang ) {
 	$fields = '';
 	foreach ( flmm_report_fields() as $name => $f ) {
 		$label   = 'es' === $lang ? $f[2] : $f[1];
+		if ( 'select' === $f[0] ) {
+			$options = '<option value="">' . esc_html( $t['choose'] ) . '</option>';
+			foreach ( flmm_report_industries() as $opt ) {
+				$value    = 'es' === $lang ? $opt[1] : $opt[0];
+				$options .= '<option value="' . esc_attr( $value ) . '">' . esc_html( $value ) . '</option>';
+			}
+			$options .= '<option value="__otro">' . esc_html( $t['other'] ) . '</option>';
+			$fields  .= sprintf(
+				'<label class="flmm-report__field" data-field="%1$s"><span>%2$s</span><select name="%1$s">%3$s</select>'
+				. '<input class="flmm-report__other" name="%1$s_otro" type="text" maxlength="150" placeholder="%4$s" aria-label="%4$s" hidden></label>',
+				esc_attr( $name ),
+				esc_html( $label ),
+				$options,
+				esc_attr( $t['other_ph'] )
+			);
+			continue;
+		}
 		$req     = $f[3] ? ' required aria-required="true"' : '';
 		$fields .= sprintf(
 			'<label class="flmm-report__field" data-field="%1$s"><span>%2$s%3$s</span><input name="%1$s" type="%4$s" autocomplete="%5$s"%6$s%7$s maxlength="300"></label>',
@@ -147,7 +185,7 @@ function flmm_report_clean( $in ) {
 		'nombre'         => $text( 'nombre', 120 ),
 		'email'          => sanitize_email( $text( 'email', 200 ) ),
 		'sitio_web'      => $text( 'sitio_web' ),
-		'rubro'          => $text( 'rubro', 150 ),
+		'rubro'          => '__otro' === $text( 'rubro', 150 ) ? $text( 'rubro_otro', 150 ) : $text( 'rubro', 150 ),
 		'competidor_1'   => $text( 'competidor_1' ),
 		'competidor_2'   => $text( 'competidor_2' ),
 		'idioma'         => 'en' === $text( 'idioma', 5 ) ? 'en' : 'es',

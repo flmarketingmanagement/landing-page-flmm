@@ -815,10 +815,21 @@ body:not(.paged) .flmm-posts > li:first-child .flmm-card__excerpt { font-size: 1
 .flmm-report .flmm-form { margin-top: 0; max-width: none; }
 .flmm-report__formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
 .flmm-report__full { grid-column: 1 / -1; }
-.flmm-report__field { display: grid; gap: .4rem; }
+.flmm-report__field { display: grid; gap: .4rem; align-content: start; }
 .flmm-report__req { font-style: normal; margin-left: .4em; opacity: .75; }
 .flmm-report .flmm-report__field.is-invalid input { border-bottom-color: var(--pink) !important; }
 .flmm-report__formgrid [hidden] { display: none !important; }
+.flmm-report select {
+	width: 100%; appearance: none; -webkit-appearance: none; cursor: pointer;
+	font: 400 16px/1.5 var(--sans); color: var(--on-dark); background: transparent;
+	border: 0; border-bottom: 1px solid var(--field-line); border-radius: 0; padding: .5rem 1.5rem .5rem 0; outline: none;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+	background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.flmm-report select:focus { border-color: var(--pink); }
+.flmm-report select option { color: #303030; background: #F4F2EE; }
+.flmm-report__field.is-invalid select { border-bottom-color: var(--pink); }
+.flmm-report .flmm-report__other { margin-top: .5rem; }
 .flmm-report__consent { display: flex; align-items: flex-start; gap: .65rem; cursor: pointer; }
 .flmm-report .flmm-report__consent > span { font: 400 15px/1.45 var(--sans) !important; text-transform: none; letter-spacing: 0; color: var(--on-dark) !important; }
 .flmm-report__consent input { accent-color: var(--pink); width: 18px; height: 18px; margin: .1rem 0 0; flex: none; }

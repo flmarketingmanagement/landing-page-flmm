@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.1 =
+* Formulario de visibilidad en IA: "Categoría o rubro" pasa a lista desplegable con rubros frecuentes y la opción "Otro", que muestra un campo para escribir. A n8n le llega igual el campo rubro (texto).
 
 = 1.4.0 =
 * Nueva página de servicio Visibilidad en IA (/ai-visibility/ y /es/visibilidad-en-ia/) con el formulario "Descubre cómo te ve ChatGPT" (endpoint flmm/v1/ai-report: POST JSON al webhook de n8n flmm-visibilidad-ia-lead, éxito solo con 200, aviso por email y campo antispam), llamado final a agendar la auditoría y bloque en la home.
