@@ -44,3 +44,12 @@ Datos o decisiones que no se inventaron y hay que confirmar.
 ## SEO general (auditoría 27-nov-2026)
 - Tema 1.3.3: títulos de categorías, SEO de la política de cookies, enlaces antiguos, sitemap de Rank Math al publicar, sin sitemaps ni "Me gusta" de Jetpack, páginas sin schema Article.
 - Revisar en GSC que solo quede el sitemap de Rank Math (sitemap_index.xml).
+
+## Visibilidad en IA y Growth Marketing (1.4.0, diciembre 2026)
+
+- [ ] Pegar la URL del webhook de n8n del reporte en Apariencia > FLMM Studio > "Webhook del reporte de IA". Sin ella, Jetpack guarda la respuesta y manda el email, pero no hay POST.
+- [ ] Opcional: link de agenda para "Agenda la auditoría completa" (mismo panel). Sin él, el botón lleva al formulario de contacto.
+- [ ] Opcional: ilustración propia para /ai-visibility/ (hoy usa una copia de la del artículo "cómo medir el AEO"). Subirla con un nombre nuevo.
+- [ ] Probar el formulario en producción una vez desplegado (llega un email a hello@ y la respuesta queda en Jetpack > Respuestas; el estado del webhook queda en el campo `_flmm_report_webhook` de la respuesta).
+- Growth hacking pasó a Growth Marketing: /growth-hacking/ y /es/estrategias-growth-hacking/ redirigen con 301 (Rank Math).
+- Monetización web: no quedaba en páginas, menús ni formularios; solo existe la redirección 301 de la URL antigua /website-monetization/ a /website/, que se mantiene.

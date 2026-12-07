@@ -136,6 +136,31 @@
     ]
    },
    {
+    "slug": "ai-visibility",
+    "name": {
+     "es": "Visibilidad en IA",
+     "en": "AI visibility"
+    },
+    "text": {
+     "es": "Medimos cómo te nombran ChatGPT, Gemini, Claude y Perplexity frente a tu competencia, con nuestra herramienta Salience.",
+     "en": "We measure how ChatGPT, Gemini, Claude and Perplexity mention you compared with your competitors, with our Salience tool."
+    },
+    "tags": [
+     {
+      "es": "Salience",
+      "en": "Salience"
+     },
+     {
+      "es": "Share of voice",
+      "en": "Share of voice"
+     },
+     {
+      "es": "LLMs",
+      "en": "LLMs"
+     }
+    ]
+   },
+   {
     "slug": "design-branding",
     "name": {
      "es": "Contenido creativo y multimedia",
@@ -186,10 +211,10 @@
     ]
    },
    {
-    "slug": "growth-hacking",
+    "slug": "growth-marketing",
     "name": {
-     "es": "Growth Hacking",
-     "en": "Growth Hacking"
+     "es": "Growth Marketing",
+     "en": "Growth Marketing"
     },
     "text": {
      "es": "Estrategias de adquisición y retención basadas en datos y experimentación constante.",
@@ -760,5 +785,28 @@
     }
    }
   ]
+ },
+ "ai": {
+  "slug": "ai-visibility",
+  "label": {
+   "es": "Visibilidad en IA",
+   "en": "AI visibility"
+  },
+  "title": {
+   "es": "Descubre cómo te ve ChatGPT.",
+   "en": "See how ChatGPT sees you."
+  },
+  "text": {
+   "es": "Analizamos tu marca y dos competidores en ChatGPT, Gemini y Claude con Salience, nuestra herramienta de share of voice en LLMs. Recibe tu reporte gratis en menos de 6 horas.",
+   "en": "We analyze your brand and two competitors in ChatGPT, Gemini and Claude with Salience, our LLM share of voice tool. Get your free report in less than 6 hours."
+  },
+  "cta1": {
+   "es": "Quiero mi reporte gratis",
+   "en": "Get my free report"
+  },
+  "cta2": {
+   "es": "Ver el servicio",
+   "en": "See the service"
+  }
  }
 }

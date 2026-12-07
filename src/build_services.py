@@ -88,7 +88,7 @@ IMG_ALT={
  'aeo-content':'AEO content: an article feeding answers in ChatGPT, Claude, Google, Gemini and Perplexity',
  'design-branding':'Creative and multimedia content: design, typography, video and audio assets',
  'website':'E-commerce website: product page, mobile store, cart and checkout',
- 'growth-hacking':'Growth hacking: a rocket rising over growth metrics and experiments',
+ 'growth-marketing':'Growth marketing: a rocket rising over growth metrics and experiments',
  'analytics':'Marketing analytics: scattered data turned into a clear trend through a lens',
  'ai-assistants':'AI assistant: scattered messages processed into organized, actionable outputs',
  'marketing-automation':'Marketing automation: tools like Google, Meta, Slack and Shopify connected through one hub',
@@ -111,7 +111,7 @@ def page(s):
     inc=''.join(f'<div class="rv"><span class="n">0{i+1}</span>{T(a,b,"h3")}{T(c_,d_,"p")}</div>' for i,(a,b,c_,d_) in enumerate(s['inc']))
     who=''.join(T(a,b,'li',' class="rv"') for a,b in s['who'])
     faq=''.join(f'<details class="rv"{" open" if i==0 else ""}><summary>{T(q,qe)}</summary>{T(a,ae,"p")}</details>' for i,(q,qe,a,ae) in enumerate(s['faq']))
-    KEEP=('performance-marketing','seo-aeo','growth-hacking')
+    KEEP=('performance-marketing','seo-aeo','growth-marketing')
     def nm(i,cap=False):
         v=strip(s['name'][i])
         if cap: return v[0].upper()+v[1:]

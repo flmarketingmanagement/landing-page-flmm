@@ -428,7 +428,9 @@ function flmm_pattern_service_hero( $lang, $s = null, $image = null ) {
 		. flmm_bo( 'flmm/updated', array(), true )
 		. flmm_buttons(
 			array(
-				array( ( 'es' === $lang ? 'Escríbenos' : 'Get in touch' ) . ' <span class="flmm-arr">→</span>', '#contact' ),
+				! empty( $s['form'] )
+					? array( flmm_tx( $s['form']['button'], $lang ) . ' <span class="flmm-arr">→</span>', '#report' )
+					: array( ( 'es' === $lang ? 'Escríbenos' : 'Get in touch' ) . ' <span class="flmm-arr">→</span>', '#contact' ),
 				array( 'es' === $lang ? 'Preguntas frecuentes' : 'FAQ', '#faq', 'ghost' ),
 			),
 			'flmm-ctas flmm-rv'
@@ -543,6 +545,121 @@ function flmm_pattern_service_guide( $lang, $s = null ) {
 	return flmm_section(
 		flmm_sec_head( flmm_tx( $g['label'], $lang ), flmm_tx( $g['h2'], $lang ) )
 		. flmm_group( $body, array( 'className' => 'flmm-guide flmm-rv', 'layout' => array( 'type' => 'default' ) ) )
+	);
+}
+
+/**
+ * Secciones cortas propias del servicio (opcional): etiqueta, H2, párrafo y botón.
+ * En el texto, {svc:slug} se reemplaza por la URL de ese servicio en el idioma de la página.
+ *
+ * @param string $lang Idioma.
+ * @param array  $s    Datos del servicio.
+ * @param array  $urls Mapa de URLs de servicios.
+ * @return string
+ */
+function flmm_pattern_service_extra( $lang, $s = null, $urls = array() ) {
+	$s = $s ? $s : flmm_pattern_data( 'service-sample' );
+	if ( empty( $s['extra'] ) ) {
+		return '';
+	}
+	$swap = static function ( $text ) use ( $lang, $urls ) {
+		return preg_replace_callback(
+			'/\{svc:([a-z0-9-]+)\}/',
+			static function ( $m ) use ( $lang, $urls ) {
+				return esc_url( flmm_service_url( $m[1], $lang, $urls ) );
+			},
+			$text
+		);
+	};
+	$out = '';
+	foreach ( $s['extra'] as $e ) {
+		$text = is_array( $e['p'] ) && isset( $e['p'][ $lang ] ) ? $e['p'][ $lang ] : $e['p'];
+		$body = flmm_p( flmm_tx( $swap( $text ), $lang ) ); // Primero las URLs: wp_kses quitaría el prefijo "svc:".
+		if ( ! empty( $e['cta'] ) ) {
+			$target = explode( '#', $e['cta']['target'], 2 );
+			$href   = ( '' === $target[0] ? '' : flmm_service_url( $target[0], $lang, $urls ) ) . ( isset( $target[1] ) ? '#' . $target[1] : '' );
+			$body  .= flmm_buttons( array( array( flmm_tx( $e['cta']['label'], $lang ) . ' <span class="flmm-arr">→</span>', $href, 'ghost' ) ) );
+		}
+		$out .= flmm_section(
+			flmm_sec_head( flmm_tx( $e['label'], $lang ), flmm_tx( $e['h2'], $lang ) )
+			. flmm_group( $body, array( 'className' => 'flmm-guide flmm-extra flmm-rv', 'layout' => array( 'type' => 'default' ) ) )
+		);
+	}
+	return $out;
+}
+
+/**
+ * Formulario del reporte gratis (bloque dinámico flmm/ai-report), si el servicio lo tiene.
+ *
+ * @param string $lang Idioma.
+ * @param array  $s    Datos del servicio.
+ * @return string
+ */
+function flmm_pattern_service_report( $lang, $s = null ) {
+	$s = $s ? $s : flmm_pattern_data( 'service-sample' );
+	return empty( $s['form'] ) ? '' : flmm_bo( 'flmm/ai-report', array(), true );
+}
+
+/**
+ * Llamado final a agendar (opcional). El botón #book-audit apunta al link de agenda de los ajustes
+ * del theme o, si no hay, al formulario de contacto.
+ *
+ * @param string $lang Idioma.
+ * @param array  $s    Datos del servicio.
+ * @return string
+ */
+function flmm_pattern_service_cta( $lang, $s = null ) {
+	$s = $s ? $s : flmm_pattern_data( 'service-sample' );
+	if ( empty( $s['final'] ) ) {
+		return '';
+	}
+	$f = $s['final'];
+	return flmm_section(
+		flmm_group(
+			flmm_p( flmm_tx( $f['label'], $lang ), 'is-style-label' )
+			. flmm_h( 2, flmm_tx( $f['h2'], $lang ) )
+			. flmm_p( flmm_tx( $f['text'], $lang ), 'flmm-final__text' )
+			. flmm_buttons( array( array( flmm_tx( $f['button'], $lang ) . ' <span class="flmm-arr">→</span>', '#book-audit' ) ) ),
+			array( 'className' => 'flmm-final flmm-rv', 'layout' => array( 'type' => 'default' ) )
+		),
+		'is-surface'
+	);
+}
+
+/**
+ * Home: bloque de visibilidad en IA con enlace a la página y al reporte gratis.
+ *
+ * @param string $lang Idioma.
+ * @param array  $d    Datos (home.ai).
+ * @param array  $urls Mapa de URLs de servicios.
+ * @return string
+ */
+function flmm_pattern_ai_band( $lang, $d = null, $urls = array() ) {
+	$home = flmm_pattern_data( 'home' );
+	$d    = $d ? $d : ( isset( $home['ai'] ) ? $home['ai'] : null );
+	if ( ! $d ) {
+		return '';
+	}
+	$url = flmm_service_url( $d['slug'], $lang, $urls );
+	return flmm_section(
+		flmm_group(
+			flmm_group(
+				flmm_p( flmm_tx( $d['label'], $lang ), 'is-style-label' )
+				. flmm_h( 2, flmm_tx( $d['title'], $lang ) )
+				. flmm_p( flmm_tx( $d['text'], $lang ), 'flmm-ai-band__text' ),
+				array( 'className' => 'flmm-ai-band__main', 'layout' => array( 'type' => 'default' ) )
+			)
+			. flmm_buttons(
+				array(
+					array( flmm_tx( $d['cta1'], $lang ) . ' <span class="flmm-arr">→</span>', $url . '#report' ),
+					array( flmm_tx( $d['cta2'], $lang ), $url, 'ghost' ),
+				),
+				'flmm-ctas flmm-ai-band__ctas'
+			),
+			array( 'className' => 'flmm-ai-band flmm-rv', 'layout' => array( 'type' => 'default' ) )
+		),
+		'',
+		'ai-visibility'
 	);
 }
 
@@ -710,10 +827,14 @@ function flmm_pattern_list() {
 		'method'              => array( 'Home: método', 'flmm-home', 'flmm_pattern_method' ),
 		'team'                => array( 'Home: equipo (carrusel)', 'flmm-home', 'flmm_pattern_team' ),
 		'results'             => array( 'Home: trayectoria', 'flmm-home', 'flmm_pattern_results' ),
+		'ai-band'             => array( 'Home: visibilidad en IA', 'flmm-home', 'flmm_pattern_ai_band' ),
 		'service-hero'        => array( 'Servicio: hero', 'flmm-service', 'flmm_pattern_service_hero' ),
 		'service-included'    => array( 'Servicio: qué incluye', 'flmm-service', 'flmm_pattern_service_included' ),
 		'service-comparison'  => array( 'Servicio: comparativa', 'flmm-service', 'flmm_pattern_service_comparison' ),
 		'service-concepts'    => array( 'Servicio: conceptos clave', 'flmm-service', 'flmm_pattern_service_concepts' ),
+		'service-extra'       => array( 'Servicio: secciones propias', 'flmm-service', 'flmm_pattern_service_extra' ),
+		'service-report'      => array( 'Servicio: reporte gratis de visibilidad en IA', 'flmm-service', 'flmm_pattern_service_report' ),
+		'service-cta'         => array( 'Servicio: llamado final a agendar', 'flmm-service', 'flmm_pattern_service_cta' ),
 		'service-method'      => array( 'Servicio: método', 'flmm-service', 'flmm_pattern_service_method' ),
 		'service-audience'    => array( 'Servicio: para quién', 'flmm-service', 'flmm_pattern_service_audience' ),
 		'service-why'         => array( 'Servicio: por qué nosotros', 'flmm-service', 'flmm_pattern_service_why' ),
@@ -764,12 +885,16 @@ function flmm_register_patterns() {
 	$names = array( 'en' => 'EN', 'es' => 'ES' );
 	foreach ( $names as $lang => $label ) {
 		foreach ( flmm_pattern_list() as $slug => $pattern ) {
+			$content = call_user_func( $pattern[2], $lang );
+			if ( '' === $content ) {
+				continue; // Secciones opcionales sin datos de muestra.
+			}
 			register_block_pattern(
 				'flmm-studio/' . $slug . '-' . $lang,
 				array(
 					'title'      => $pattern[0] . ' (' . $label . ')',
 					'categories' => array( $pattern[1] ),
-					'content'    => call_user_func( $pattern[2], $lang ),
+					'content'    => $content,
 					'keywords'   => array( 'flmm', $lang ),
 				)
 			);

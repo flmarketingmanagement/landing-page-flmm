@@ -388,6 +388,7 @@ p.flmm-avatar--sm { width: 36px; height: 36px; font-size: 12px; }
 }
 .flmm-form input[type="text"],
 .flmm-form input[type="email"],
+.flmm-form input[type="url"],
 .flmm-form input:not([type]),
 .flmm-form textarea {
 	width: 100%; font: 400 16px/1.5 var(--sans) !important; color: var(--on-dark) !important; background: transparent !important;
@@ -800,3 +801,41 @@ body:not(.paged) .flmm-posts > li:first-child .flmm-card__excerpt { font-size: 1
 
 /* En el editor todo queda visible. */
 .editor-styles-wrapper .flmm-rv { opacity: 1 !important; transform: none !important; }
+
+/* ---------- Visibilidad en IA: formulario del reporte, secciones propias, llamado final y bloque del home ---------- */
+.wp-site-blocks .flmm-extra .wp-block-buttons { margin-top: 1.5rem; }
+.flmm-report { padding: clamp(2rem, 5vw, 4rem) var(--gut); scroll-margin-top: 90px; }
+.flmm-report__card {
+	max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start;
+	background: var(--dark); color: var(--on-dark); border-radius: 28px; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+}
+.flmm-report .flmm-label { color: var(--on-dark-2); }
+.flmm-report__title { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: 1.25rem 0 0; color: var(--on-dark); max-width: 14ch; }
+.flmm-report__text { color: var(--on-dark-2); margin: 1.25rem 0 0; max-width: 46ch; line-height: 1.6; }
+.flmm-report .flmm-form { margin-top: 0; max-width: none; }
+.flmm-report__note { display: inline-block; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-2); margin: 0 0 0 1rem; align-self: center; }
+p.flmm-report__note { display: block; margin: 1rem 0 0; }
+.flmm-report .contact-submit, .flmm-report .wp-block-jetpack-button { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 0; }
+.flmm-report input[type="checkbox"] { accent-color: var(--pink); width: 16px; height: 16px; margin: 0 .6rem 0 0; vertical-align: -2px; }
+.flmm-report .flmm-report__consent label, .flmm-report .grunion-checkbox-label, .flmm-report .grunion-field-checkbox-wrap label {
+	text-transform: none !important; letter-spacing: 0 !important; font: 400 15px/1.45 var(--sans) !important; color: var(--on-dark) !important;
+}
+.flmm-report .flmm-btn--primary { background: var(--on-dark); color: var(--dark); }
+@media (max-width: 860px) { .flmm-report__card { grid-template-columns: 1fr; border-radius: 20px; } .flmm-report__note { margin: .5rem 0 0; } }
+.wp-site-blocks .flmm-final { max-width: 62ch; margin-left: max(0px, calc((100% - var(--wp--style--global--content-size)) / 2)) !important; margin-right: auto !important; }
+.wp-site-blocks .flmm-final > * { margin: 0; }
+.wp-site-blocks .flmm-final > h2 { margin-top: .75rem; }
+.flmm-final__text { color: var(--ink-2); margin-top: 1rem !important; line-height: 1.65; }
+.wp-site-blocks .flmm-final .wp-block-buttons { margin-top: 1.75rem; }
+.wp-site-blocks .flmm-ai-band {
+	display: grid; grid-template-columns: 1.3fr auto; gap: 2rem 4rem; align-items: end;
+	background: var(--dark); color: var(--on-dark); border-radius: 28px; padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+}
+.wp-site-blocks .flmm-ai-band > *, .wp-site-blocks .flmm-ai-band__main > * { margin: 0; }
+.flmm-ai-band .is-style-label { color: var(--on-dark-2); }
+.wp-site-blocks .flmm-ai-band h2 { color: var(--on-dark); margin-top: 1rem; }
+.flmm-ai-band__text { color: var(--on-dark-2); margin-top: 1rem !important; max-width: 56ch; line-height: 1.6; }
+.flmm-ai-band .wp-block-button:not(.is-style-ghost) .wp-block-button__link { background: var(--on-dark); color: var(--dark); }
+.flmm-ai-band .wp-block-button:not(.is-style-ghost) .wp-block-button__link:hover { background: var(--pink); }
+.flmm-ai-band .wp-block-button.is-style-ghost .wp-block-button__link { color: var(--on-dark); border-color: var(--field-line); }
+@media (max-width: 860px) { .wp-site-blocks .flmm-ai-band { grid-template-columns: 1fr; border-radius: 20px; } }

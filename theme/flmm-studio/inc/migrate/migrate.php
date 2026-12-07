@@ -23,7 +23,7 @@ function flmm_mig_steps() {
 		'languages' => array( '1. Idiomas (Polylang: EN sin prefijo, ES en /es/)', 'flmm_mig_step_languages' ),
 		'assign'    => array( '2. Asignar inglés al contenido existente', 'flmm_mig_step_assign' ),
 		'media'     => array( '3. Subir ilustraciones con texto alternativo EN y ES', 'flmm_mig_step_media' ),
-		'services'  => array( '4. Servicios (10 páginas EN y ES con plantilla Servicio)', 'flmm_mig_step_services' ),
+		'services'  => array( '4. Servicios (11 páginas EN y ES con plantilla Servicio)', 'flmm_mig_step_services' ),
 		'company'   => array( '5. Páginas de empresa (Florida, Lakeland, About, podcasts, privacidad, contacto)', 'flmm_mig_step_company' ),
 		'home'      => array( '6. Home y blog (portada, página de entradas)', 'flmm_mig_step_home' ),
 		'posts'     => array( '7. Blog: idiomas, pares EN/ES, categorías y correcciones', 'flmm_mig_step_posts' ),
@@ -153,6 +153,14 @@ function flmm_mig_save_page( $data, $existing = null ) {
 function flmm_mig_page_pair( $slug, $en, $es ) {
 	$slugs    = flmm_mig_es_slugs();
 	$en_page  = flmm_mig_find_page( $slug );
+	$renamed  = function_exists( 'flmm_mig_renamed_pages' ) ? flmm_mig_renamed_pages() : array();
+	if ( ! $en_page && isset( $renamed[ $slug ] ) ) {
+		// Página con slug nuevo: se reutiliza la anterior (la redirección 301 la crea el paso 11).
+		$en_page = flmm_mig_find_page( $renamed[ $slug ]['en'] );
+		if ( $en_page ) {
+			flmm_mig_log( 'Slug cambiado: /' . $renamed[ $slug ]['en'] . '/ pasa a /' . $slug . '/.' );
+		}
+	}
 	$en_id    = flmm_mig_save_page( array_merge( $en, array( 'post_name' => $slug ) ), $en_page ? $en_page->ID : null );
 	if ( ! $en_id ) {
 		return array();
@@ -161,6 +169,9 @@ function flmm_mig_page_pair( $slug, $en, $es ) {
 	$existing = pll_get_post( $en_id, 'es' );
 	if ( ! $existing ) {
 		$found    = flmm_mig_find_page( $slugs[ $slug ] );
+		if ( ! $found && isset( $renamed[ $slug ]['es'] ) ) {
+			$found = flmm_mig_find_page( $renamed[ $slug ]['es'] );
+		}
 		$existing = $found ? $found->ID : 0;
 	}
 	$es_id = flmm_mig_save_page( array_merge( $es, array( 'post_name' => $slugs[ $slug ] ) ), $existing ? $existing : null );
@@ -388,6 +399,8 @@ function flmm_mig_service_content( $s, $lang ) {
 	$testimonial = isset( $data['testimonials'][ $s['testi'] ] ) ? $data['testimonials'][ $s['testi'] ] : null;
 	return flmm_pattern_service_hero( $lang, $s, flmm_mig_image( $s['slug'], $lang ) )
 		. flmm_pattern_service_included( $lang, $s )
+		. flmm_pattern_service_report( $lang, $s )
+		. flmm_pattern_service_extra( $lang, $s, $urls )
 		. flmm_pattern_service_comparison( $lang, $s )
 		. flmm_pattern_service_concepts( $lang, $s )
 		. flmm_pattern_service_guide( $lang, $s )
@@ -395,6 +408,7 @@ function flmm_mig_service_content( $s, $lang ) {
 		. flmm_pattern_service_audience( $lang, $s )
 		. flmm_pattern_service_why( $lang, $s, $testimonial )
 		. flmm_pattern_service_faq( $lang, $s )
+		. flmm_pattern_service_cta( $lang, $s )
 		. flmm_pattern_service_related( $lang, $related, $urls );
 }
 
@@ -494,6 +508,7 @@ function flmm_mig_step_home() {
 		$hero['image']  = flmm_mig_image( 'home-hero', $lang );
 		$content[ $lang ] = flmm_pattern_hero( $lang, $hero )
 			. flmm_pattern_services( $lang, $home['services'], $urls )
+			. ( ! empty( $home['ai'] ) ? flmm_pattern_ai_band( $lang, $home['ai'], $urls ) : '' )
 			. flmm_pattern_platforms( $lang, $home['platforms'] )
 			. flmm_pattern_method( $lang, $home['method'] )
 			. flmm_pattern_team( $lang, $home['team'] )

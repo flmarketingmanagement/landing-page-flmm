@@ -19,6 +19,7 @@ function flmm_dynamic_blocks() {
 		'header'        => 'FLMM: Header',
 		'footer'        => 'FLMM: Footer',
 		'contact'       => 'FLMM: Contacto',
+		'ai-report'     => 'FLMM: Reporte de visibilidad en IA',
 		'breadcrumbs'   => 'FLMM: Migas de pan',
 		'updated'       => 'FLMM: Fecha de actualización',
 		'post-meta'     => 'FLMM: Datos del artículo',
