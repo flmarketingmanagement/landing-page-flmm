@@ -33,7 +33,7 @@ No se incluyen bajo la GPL.
 == Changelog ==
 
 = 1.4.0 =
-* Nueva página de servicio Visibilidad en IA (/ai-visibility/ y /es/visibilidad-en-ia/) con el formulario "Descubre cómo te ve ChatGPT" (Jetpack Forms: aviso por email y POST al webhook de los ajustes), llamado final a agendar la auditoría y bloque en la home.
+* Nueva página de servicio Visibilidad en IA (/ai-visibility/ y /es/visibilidad-en-ia/) con el formulario "Descubre cómo te ve ChatGPT" (endpoint flmm/v1/ai-report: POST JSON al webhook de n8n flmm-visibilidad-ia-lead, éxito solo con 200, aviso por email y campo antispam), llamado final a agendar la auditoría y bloque en la home.
 * Performance marketing: ChatGPT Ads. Analítica: medición server-side. SEO + AEO y Contenido AEO enlazan a Visibilidad en IA.
 * Growth hacking pasa a Growth Marketing (/growth-marketing/ y /es/estrategias-growth-marketing/, con 301 desde los slugs anteriores).
 * Ajustes: webhook del reporte de IA y link de agenda.

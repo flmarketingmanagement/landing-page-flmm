@@ -47,9 +47,9 @@ Datos o decisiones que no se inventaron y hay que confirmar.
 
 ## Visibilidad en IA y Growth Marketing (1.4.0, diciembre 2026)
 
-- [ ] Pegar la URL del webhook de n8n del reporte en Apariencia > FLMM Studio > "Webhook del reporte de IA". Sin ella, Jetpack guarda la respuesta y manda el email, pero no hay POST.
+- El formulario envía al endpoint del theme `flmm/v1/ai-report`, que manda el POST JSON al webhook de n8n `flmm-visibilidad-ia-lead` (workflow "FLMM · Leads Visibilidad IA (form web)") y avisa por email a hello@. El éxito se muestra solo si n8n responde 200; con 400 se marcan los campos. Si n8n falla, el email llega igual con un aviso. El webhook se puede cambiar en Apariencia > FLMM Studio.
 - [ ] Opcional: link de agenda para "Agenda la auditoría completa" (mismo panel). Sin él, el botón lleva al formulario de contacto.
 - [ ] Opcional: ilustración propia para /ai-visibility/ (hoy usa una copia de la del artículo "cómo medir el AEO"). Subirla con un nombre nuevo.
-- [ ] Probar el formulario en producción una vez desplegado (llega un email a hello@ y la respuesta queda en Jetpack > Respuestas; el estado del webhook queda en el campo `_flmm_report_webhook` de la respuesta).
+- [ ] Probar el formulario en producción una vez desplegado, una vez por idioma (llega a Supabase `sal_leads`, Telegram y email a hello@).
 - Growth hacking pasó a Growth Marketing: /growth-hacking/ y /es/estrategias-growth-hacking/ redirigen con 301 (Rank Math).
 - Monetización web: no quedaba en páginas, menús ni formularios; solo existe la redirección 301 de la URL antigua /website-monetization/ a /website/, que se mantiene.
