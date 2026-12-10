@@ -719,7 +719,9 @@ function flmm_mig_step_author() {
 
 	// Su foto de perfil es el Gravatar de la cuenta "FLMM" (con la que entra al
 	// sitio); la de esta cuenta es el logo. El avatar del autor usa aquella.
-	$cuenta = get_user_by( 'login', 'hello3875daba8f' );
+	// Por ID (WordPress.com) y, si no, por el slug del perfil: el login no es ese texto.
+	$cuenta = get_user_by( 'id', 264282009 );
+	$cuenta = $cuenta ? $cuenta : get_user_by( 'slug', 'hello3875daba8f' );
 	if ( $cuenta && $cuenta->ID !== $user->ID ) {
 		update_user_meta( $user->ID, 'flmm_avatar_from', $cuenta->ID );
 		flmm_mig_log( 'Avatar de Alejandro Lovera: Gravatar de la cuenta "' . $cuenta->display_name . '".' );
