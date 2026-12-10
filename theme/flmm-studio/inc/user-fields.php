@@ -53,7 +53,34 @@ function flmm_author_avatar( $user_id, $size = '' ) {
 			return '<span class="' . esc_attr( $class ) . '">' . $img . '</span>';
 		}
 	}
+	// Sin foto cargada: la de su perfil (Gravatar de la cuenta de WordPress.com), si tiene una.
+	$gravatar = flmm_author_gravatar( $user_id );
+	if ( $gravatar ) {
+		return '<span class="' . esc_attr( $class ) . '"><img src="' . esc_url( $gravatar ) . '" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
+	}
 	return '<span class="' . esc_attr( $class ) . '" aria-hidden="true">' . esc_html( flmm_initials( get_the_author_meta( 'display_name', $user_id ) ) ) . '</span>';
+}
+
+/**
+ * URL del Gravatar del usuario, solo si existe una foto (sin la imagen genérica).
+ * Se comprueba una vez por día y se guarda el resultado en un transient.
+ *
+ * @param int $user_id Usuario.
+ * @return string URL o '' si no tiene.
+ */
+function flmm_author_gravatar( $user_id ) {
+	$url = get_avatar_url( $user_id, array( 'size' => 192, 'default' => '404' ) );
+	if ( ! $url ) {
+		return '';
+	}
+	$key    = 'flmm_grav_' . md5( $url );
+	$cached = get_transient( $key );
+	if ( false === $cached ) {
+		$res    = wp_remote_head( $url, array( 'timeout' => 3 ) );
+		$cached = ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ? 'yes' : 'no';
+		set_transient( $key, $cached, DAY_IN_SECONDS );
+	}
+	return 'yes' === $cached ? $url : '';
 }
 
 /**
