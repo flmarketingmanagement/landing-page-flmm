@@ -69,7 +69,9 @@ function flmm_author_avatar( $user_id, $size = '' ) {
  * @return string URL o '' si no tiene.
  */
 function flmm_author_gravatar( $user_id ) {
-	$url = get_avatar_url( $user_id, array( 'size' => 192, 'default' => '404' ) );
+	// Un autor puede usar el Gravatar de otra cuenta suya (lo fija la migración).
+	$desde = (int) get_user_meta( $user_id, 'flmm_avatar_from', true );
+	$url   = get_avatar_url( $desde ? $desde : $user_id, array( 'size' => 192, 'default' => '404' ) );
 	if ( ! $url ) {
 		return '';
 	}

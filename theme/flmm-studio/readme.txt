@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.4 =
+* Autor: Alejandro Lovera usa el Gravatar de la cuenta "FLMM" (su foto); el de su cuenta de autor es el logo.
 
 = 1.4.3 =
 * Autor: si no tiene foto cargada en su perfil del theme, se usa su Gravatar (la foto de la cuenta de WordPress.com). Sin Gravatar, siguen las iniciales.
