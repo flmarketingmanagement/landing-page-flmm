@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.3 =
+* Autor: si no tiene foto cargada en su perfil del theme, se usa su Gravatar (la foto de la cuenta de WordPress.com). Sin Gravatar, siguen las iniciales.
 
 = 1.4.2 =
 * Blog: todos los artículos a nombre de Alejandro Lovera. Los que creaba el bot de noticias salían con el usuario "FLMM" de la contraseña de aplicación; la migración los reasigna sin cambiar su fecha de modificación y el endpoint del bot ya crea los nuevos a su nombre. Soporte para foto de autor desde inc/migrate/media (author-alejandro).
