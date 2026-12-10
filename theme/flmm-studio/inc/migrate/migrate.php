@@ -716,6 +716,36 @@ function flmm_mig_step_author() {
 		update_user_meta( $user->ID, $key, $a[ $key ] );
 	}
 	flmm_mig_log( 'Biografía, cargo y LinkedIn de Alejandro Lovera cargados en EN y ES.' );
+
+	// Foto de autor (si está en inc/migrate/media como author-alejandro-illustration).
+	$foto = flmm_mig_image( 'author-alejandro', 'en' );
+	if ( $foto ) {
+		update_user_meta( $user->ID, 'flmm_photo', (int) $foto['id'] );
+		flmm_mig_log( 'Foto de autor de Alejandro Lovera: adjunto #' . (int) $foto['id'] . '.' );
+	}
+
+	// Todos los artículos del blog a nombre de Alejandro Lovera (los del bot de
+	// noticias se creaban con el usuario de la contraseña de aplicación).
+	$otros = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => array( 'publish', 'future', 'draft', 'pending', 'private' ),
+			'author__not_in' => array( $user->ID ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'lang'           => '',
+		)
+	);
+	// Directo en la tabla: wp_update_post cambiaría la fecha de modificación
+	// ("Actualizado el …") de todos los artículos.
+	global $wpdb;
+	foreach ( $otros as $post_id ) {
+		$wpdb->update( $wpdb->posts, array( 'post_author' => $user->ID ), array( 'ID' => $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		clean_post_cache( $post_id );
+	}
+	if ( $otros ) {
+		flmm_mig_log( count( $otros ) . ' artículos pasados a nombre de Alejandro Lovera.' );
+	}
 }
 
 /**
