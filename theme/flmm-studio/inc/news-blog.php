@@ -214,6 +214,9 @@ function flmm_news_create( WP_REST_Request $req ) {
 	}
 	$cat = flmm_mig_category( $p['cat'] );
 	$ids = array();
+	// Los posts salen a nombre de Alejandro Lovera, no del usuario de la contraseña de aplicación.
+	$author = flmm_mig_author_user();
+	$author = $author ? (int) $author->ID : get_current_user_id();
 	foreach ( array( 'en', 'es' ) as $lang ) {
 		$d  = $p[ $lang ];
 		$id = wp_insert_post(
@@ -221,7 +224,7 @@ function flmm_news_create( WP_REST_Request $req ) {
 				array(
 					'post_type'      => 'post',
 					'post_status'    => 'draft',
-					'post_author'    => get_current_user_id(),
+					'post_author'    => $author,
 					'post_title'     => $d['title'],
 					'post_name'      => sanitize_title( $d['slug'] ),
 					'post_content'   => flmm_mig_new_post_content( $d, $lang ),

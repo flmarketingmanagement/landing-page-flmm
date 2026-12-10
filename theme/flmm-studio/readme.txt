@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.2 =
+* Blog: todos los artículos a nombre de Alejandro Lovera. Los que creaba el bot de noticias salían con el usuario "FLMM" de la contraseña de aplicación; la migración los reasigna sin cambiar su fecha de modificación y el endpoint del bot ya crea los nuevos a su nombre. Soporte para foto de autor desde inc/migrate/media (author-alejandro).
 
 = 1.4.1 =
 * Formulario de visibilidad en IA: "Categoría o rubro" pasa a lista desplegable con rubros frecuentes y la opción "Otro", que muestra un campo para escribir. A n8n le llega igual el campo rubro (texto).
