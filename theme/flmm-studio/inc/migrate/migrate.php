@@ -717,6 +717,14 @@ function flmm_mig_step_author() {
 	}
 	flmm_mig_log( 'Biografía, cargo y LinkedIn de Alejandro Lovera cargados en EN y ES.' );
 
+	// Su foto de perfil es el Gravatar de la cuenta "FLMM" (con la que entra al
+	// sitio); la de esta cuenta es el logo. El avatar del autor usa aquella.
+	$cuenta = get_user_by( 'login', 'hello3875daba8f' );
+	if ( $cuenta && $cuenta->ID !== $user->ID ) {
+		update_user_meta( $user->ID, 'flmm_avatar_from', $cuenta->ID );
+		flmm_mig_log( 'Avatar de Alejandro Lovera: Gravatar de la cuenta "' . $cuenta->display_name . '".' );
+	}
+
 	// Foto de autor (si está en inc/migrate/media como author-alejandro-illustration).
 	$foto = flmm_mig_image( 'author-alejandro', 'en' );
 	if ( $foto ) {
