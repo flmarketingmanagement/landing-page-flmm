@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.6 =
+* Blog: el validador rechaza posts con frases típicas de IA (ES y EN) y pide reescribirlas con la voz de Alejandro.
 
 = 1.4.5 =
 * Autor: la cuenta "FLMM" se busca por ID (y por slug), no por login; con el login no se encontraba y seguía el logo.
