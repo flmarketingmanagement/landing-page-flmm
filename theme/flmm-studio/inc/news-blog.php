@@ -96,6 +96,89 @@ function flmm_news_words( $s ) {
 }
 
 /**
+ * Frases y estructuras típicas de texto generado por IA (en minúsculas o regex).
+ * Si un artículo las tiene, la validación lo rechaza y el flujo lo reescribe.
+ *
+ * @return array( 'es' => string[], 'en' => string[] ) patrones regex (sin delimitadores).
+ */
+function flmm_news_ai_patterns() {
+	return array(
+		'es' => array(
+			'en el (mundo|panorama|entorno|contexto) (actual|digital|de hoy)',
+			'en la era (digital|de la ia|actual)',
+			'en (un|el) (mundo|entorno|mercado) (cada vez más|en constante|que cambia)',
+			'en el (dinámico|cambiante|vertiginoso|competitivo) mundo',
+			'(es|resulta) (importante|crucial|fundamental|clave) (destacar|mencionar|señalar|recordar|tener en cuenta)',
+			'cabe (destacar|mencionar|señalar|resaltar)',
+			'vale la pena (destacar|mencionar|señalar)',
+			'sin lugar a dudas',
+			'sin duda alguna',
+			'^en (conclusión|resumen|definitiva)',
+			'\\ben (conclusión|resumen)\\b',
+			'juega(n)? un (papel|rol) (crucial|fundamental|clave|esencial|vital)',
+			'(lleva|llevar|llevará) (tu|tus|su|sus) [a-záéíóúñ ]{0,25}al siguiente nivel',
+			'(desbloquea|desbloquear|desata|desatar|libera|liberar) (todo )?(el|su|tu) (potencial|poder)',
+			'(potenciar|maximizar) al máximo',
+			'(sumérgete|adéntrate|exploremos|exploraremos|profundicemos)',
+			'(un|una) (verdadero|verdadera) (revolución|cambio de juego|game changer)',
+			'cambio de juego|cambia las reglas del juego',
+			'a la vanguardia',
+			'en constante evolución',
+			'más que nunca',
+			'no es (solo|sólo|simplemente) (un|una|el|la|una cuestión de)',
+			'no se trata (solo|sólo|simplemente) de',
+			'¿(el|la) (resultado|clave|respuesta|truco|diferencia)\\?',
+			'navegar (por )?(este|el|un) (panorama|mundo|entorno|mar)',
+			'(un|una) (aliado|herramienta) (estratégico|estratégica|indispensable|imprescindible)',
+		),
+		'en' => array(
+			"in today'?s (fast-paced|digital|ever-changing|competitive|rapidly)",
+			'in (the|this) (ever-evolving|ever-changing|fast-paced|digital) (landscape|world|era|age)',
+			'(digital|marketing|advertising|search) landscape',
+			'ever-evolving|ever-changing',
+			"(it'?s|it is) (important|worth|crucial) (to note|noting|to remember|to mention)",
+			'\\bdelve\\b|\\bdelving\\b',
+			"let'?s (dive|dig) (in|into|deeper)",
+			'dive (deep|deeper) into',
+			'\\b(unlock|unleash)(ing|s)? (the|your|its|their) (full )?(potential|power)',
+			'game[- ]changer|game[- ]changing',
+			'take (your|it) [a-z ]{0,25}to the next level',
+			'(plays|play) a (crucial|pivotal|vital|key) role',
+			'\\bpivotal\\b',
+			'\\btapestry\\b|\\brealm of\\b|\\btestament to\\b',
+			'^in (conclusion|summary)|\\bin conclusion\\b',
+			'harness(ing)? the power',
+			'navigat(e|ing) the (complex|ever|world|landscape|waters)',
+			"(it'?s|it is) not (just|only|merely) (about|a)",
+			'\\bnot just [a-z]+, but\\b',
+			'\\b(the result|the catch|the answer|the kicker|the best part)\\?',
+			'seamless(ly)?',
+			'more than ever',
+			'at the forefront',
+		),
+	);
+}
+
+/**
+ * Señales de IA encontradas en un texto.
+ *
+ * @param string $text Texto plano en minúsculas.
+ * @param string $lang 'en' o 'es'.
+ * @return string[] Fragmentos encontrados (sin repetir).
+ */
+function flmm_news_ai_tells( $text, $lang ) {
+	$found = array();
+	foreach ( flmm_news_ai_patterns()[ $lang ] as $pat ) {
+		if ( preg_match_all( '/' . $pat . '/miu', $text, $m ) ) {
+			foreach ( $m[0] as $hit ) {
+				$found[ trim( $hit ) ] = true;
+			}
+		}
+	}
+	return array_keys( $found );
+}
+
+/**
  * Valida un artículo con las mismas reglas que src/blog_posts.py.
  *
  * @param array $p Artículo (cat, en, es, publish_gmt).
@@ -191,6 +274,11 @@ function flmm_news_validate( $p ) {
 		}
 		if ( ! is_array( $d['ref'] ) || 0 !== strpos( (string) $d['ref'][1], 'https://' ) ) {
 			$probs[] = "$lang: ref debe ser [etiqueta, url https]";
+		}
+		// Que no se note escrito con IA: frases de relleno y estructuras de manual.
+		$tells = flmm_news_ai_tells( flmm_news_plain( $d['title'] . "\n" . implode( "\n", $text ) ), $lang );
+		if ( $tells ) {
+			$probs[] = "$lang: suena a IA, reescribe estas frases con la voz de Alejandro (directo, concreto, sin relleno): \"" . implode( '", "', array_slice( $tells, 0, 8 ) ) . '"';
 		}
 		if ( 'es' === $lang && preg_match( '/\b(querés|tenés|podés|sabés|hacé|mirá|fijate|definí|vos|che|laburo)\b/iu', $full ) ) {
 			$probs[] = 'es: tiene voseo o rioplatense; usa español neutro con tú';
