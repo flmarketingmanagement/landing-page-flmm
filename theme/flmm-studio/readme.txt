@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.7 =
+* Amazon Ads: sección en Marketing de Performance (socios, Sponsored Ads, Amazon DSP y CTV con Paramount), Amazon Ads en "Sobre nosotros" y en la FAQ de plataformas, y el perfil del directorio en sameAs de la organización.
 
 = 1.4.6 =
 * Blog: el validador rechaza posts con frases típicas de IA (ES y EN) y pide reescribirlas con la voz de Alejandro.
