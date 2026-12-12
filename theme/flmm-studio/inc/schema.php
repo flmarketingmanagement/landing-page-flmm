@@ -148,7 +148,7 @@ function flmm_schema_graph() {
 			'url'          => $home,
 			'email'        => flmm_option( 'email' ),
 			'logo'         => FLMM_URI . '/assets/brand/sig.png',
-			'sameAs'       => array_values( array_filter( array( flmm_option( 'linkedin' ), flmm_option( 'instagram' ) ) ) ),
+			'sameAs'       => flmm_org_same_as(),
 			'contactPoint' => array(
 				'@type'             => 'ContactPoint',
 				'contactType'       => 'sales',
@@ -281,6 +281,48 @@ function flmm_print_schema() {
 	echo '<script type="application/ld+json" class="flmm-schema">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }
 add_action( 'wp_head', 'flmm_print_schema', 30 );
+
+/**
+ * Perfiles oficiales de la organización para sameAs (LinkedIn, Instagram y directorio de Amazon Ads).
+ *
+ * @return array
+ */
+function flmm_org_same_as() {
+	return array_values(
+		array_filter(
+			array(
+				flmm_option( 'linkedin' ),
+				flmm_option( 'instagram' ),
+				'https://advertising.amazon.com/partners/directory/details/amzn1.ads1.ma1.ccw7zhrwm6g8kutly5ey2q5wv/FL-Marketing-Management-LLC',
+			)
+		)
+	);
+}
+
+/**
+ * Con Rank Math: suma los perfiles de flmm_org_same_as() al sameAs de la Organization que emite.
+ *
+ * @param array $data Entidades JSON-LD de Rank Math.
+ * @return array
+ */
+function flmm_rank_math_org_same_as( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	foreach ( $data as $key => $entity ) {
+		if ( ! is_array( $entity ) || empty( $entity['@type'] ) ) {
+			continue;
+		}
+		$types = (array) $entity['@type'];
+		if ( ! array_intersect( $types, array( 'Organization', 'ProfessionalService', 'LocalBusiness' ) ) ) {
+			continue;
+		}
+		$same               = isset( $entity['sameAs'] ) ? (array) $entity['sameAs'] : array();
+		$data[ $key ]['sameAs'] = array_values( array_unique( array_merge( $same, flmm_org_same_as() ) ) );
+	}
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'flmm_rank_math_org_same_as', 99 );
 
 /**
  * Con Rank Math: pide que agregue Organization, WebSite y WebPage también en páginas sin tipo

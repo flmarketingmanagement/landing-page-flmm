@@ -74,6 +74,12 @@ SEO = {
                 'ChatGPT Ads: ads inside ChatGPT answers'),
             p=('Sumamos ChatGPT Ads a Meta, Google, TikTok y YouTube. Son anuncios que aparecen dentro de las respuestas de ChatGPT, para marcas que quieren estar donde la gente ya hace sus preguntas antes de comprar. Los planificamos y medimos con los mismos criterios de ventas, CPA y ROAS que el resto de tus campañas.',
                'We now add ChatGPT Ads to Meta, Google, TikTok and YouTube. These ads appear inside ChatGPT answers, for brands that want to be where people already ask their questions before they buy. We plan and measure them with the same sales, CPA and ROAS criteria as the rest of your campaigns.'),
+        ), dict(
+            label=('Amazon Ads y CTV', 'Amazon Ads and CTV'),
+            h2=('Socios de Amazon Ads: Sponsored Ads, Amazon DSP y TV conectada',
+                'Amazon Ads partner: Sponsored Ads, Amazon DSP and connected TV'),
+            p=('Somos socios de Amazon Ads y estamos en su <a href="https://advertising.amazon.com/partners/directory/details/amzn1.ads1.ma1.ccw7zhrwm6g8kutly5ey2q5wv/FL-Marketing-Management-LLC" target="_blank" rel="noreferrer noopener">directorio oficial de partners</a>. Gestionamos Sponsored Ads y Amazon DSP para llegar a compradores dentro y fuera de Amazon. También sumamos TV conectada (CTV), con Amazon DSP y Paramount Ads Manager, para marcas que quieren estar en la pantalla grande y medirlo con los mismos criterios de ventas y CPA.',
+               'We are an Amazon Ads partner, listed in the <a href="https://advertising.amazon.com/partners/directory/details/amzn1.ads1.ma1.ccw7zhrwm6g8kutly5ey2q5wv/FL-Marketing-Management-LLC" target="_blank" rel="noreferrer noopener">official Amazon Ads Partner Directory</a>. We run Sponsored Ads and Amazon DSP to reach shoppers on and off Amazon. We also add connected TV (CTV) through Amazon DSP and Paramount Ads Manager, for brands that want the big screen and measure it with the same sales and CPA criteria.'),
         )],
         ref=None,
     ),

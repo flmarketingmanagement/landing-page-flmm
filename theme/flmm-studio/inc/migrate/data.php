@@ -573,7 +573,7 @@ function flmm_mig_about_page( $lang ) {
 		flmm_sec_head( $t( 'What we do', 'Qué hacemos' ), $t( 'Marketing as a predictable growth engine.', 'El marketing como un motor de crecimiento predecible.' ), $t( 'We partner with companies that want to modernize their digital operations. Every solution is built for efficiency, scalability and real business impact.', 'Trabajamos con empresas que quieren modernizar su operación digital. Cada solución se diseña para la eficiencia, la escalabilidad y el impacto real en el negocio.' ) )
 		. $cards(
 			array(
-				array( $t( 'Performance marketing', 'Performance marketing' ), $t( 'Google, Meta, Reddit, TikTok and LinkedIn.', 'Google, Meta, Reddit, TikTok y LinkedIn.' ) ),
+				array( $t( 'Performance marketing', 'Performance marketing' ), $t( 'Google, Meta, Amazon Ads, Reddit, TikTok and LinkedIn.', 'Google, Meta, Amazon Ads, Reddit, TikTok y LinkedIn.' ) ),
 				array( $t( 'AI assistants and automation', 'Asistentes de IA y automatización' ), $t( 'Workflows with n8n, APIs and LLMs.', 'Flujos con n8n, APIs y LLMs.' ) ),
 				array( $t( 'Analytics and tracking', 'Analítica y medición' ), $t( 'GA4, BigQuery and dashboards.', 'GA4, BigQuery y dashboards.' ) ),
 				array( $t( 'AI SEO and AEO', 'SEO con IA y AEO' ), $t( 'Visibility in Google and AI search engines.', 'Visibilidad en Google y en buscadores con IA.' ) ),
