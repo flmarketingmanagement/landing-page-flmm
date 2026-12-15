@@ -23,6 +23,7 @@
 - Contacto: formulario corto + "Envíame un mail" + Marky Digital (agente, t.me/marky_digital_bot?start=web). Telegram personal (t.me/aleloveeee) queda en el footer. Email: hello@flmarketingmanagement.com.
 - El chat de n8n que se inyecta en el sitio lo agregó el dueño: se mantiene.
 - Equipo en carrusel. Felipe Ríos Barraza figura como advisor.
+- Autores del blog: SEO y AEO (categoría `aeo`) a nombre de Daniel Mansutti; el resto, Alejandro Lovera. Lo aplica la migración (`flmm_mig_author_for()`) y el endpoint del bot de noticias. Daniel es un usuario local sin rol (no tiene cuenta de WordPress.com). Su foto: subir `author-daniel` a `inc/migrate/media`.
 - Las URLs de servicios existentes se mantienen para no perder posicionamiento.
 
 ## Sitio y entornos

@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.9 =
+* Autores del blog: los artículos de SEO y AEO (categoría "aeo") van a nombre de Daniel Mansutti y el resto de Alejandro Lovera. La migración crea a Daniel como usuario local sin rol, con cargo y biografía EN y ES; aplica a los artículos existentes, a los nuevos y a los del bot de noticias.
 
 = 1.4.8 =
 * Blog: botón de aplausos antes de la biografía del autor. Hasta 10 por sesión y artículo; el total se guarda en el post (flmm_claps) y se lee por REST (flmm/v1/claps). Evento blog_clap en el dataLayer.

@@ -264,6 +264,23 @@ function flmm_mig_author() {
 }
 
 /**
+ * Autor de los artículos de SEO y AEO (categoría "aeo"): Daniel Mansutti, del equipo.
+ * No tiene cuenta de WordPress.com: la migración le crea un usuario local sin rol, solo para firmar.
+ */
+function flmm_mig_seo_author() {
+	return array(
+		'slug'           => 'daniel-mansutti',
+		'first_name'     => 'Daniel',
+		'last_name'      => 'Mansutti',
+		'display_name'   => 'Daniel Mansutti',
+		'description'    => 'Systems engineer and SEO & GEO consultant at FL Marketing Management. He works on technical SEO and AEO so brands show up on Google and in AI answers.',
+		'description_es' => 'Ingeniero de sistemas y consultor SEO y GEO en FL Marketing Management. Trabaja el SEO técnico y el AEO para que las marcas aparezcan en Google y en las respuestas de la IA.',
+		'flmm_role'      => 'SEO & GEO consultant',
+		'flmm_role_es'   => 'Consultor SEO y GEO',
+	);
+}
+
+/**
  * Redirecciones 301 aprobadas en la fase 0: origen (sin barra inicial) => destino (ruta o URL).
  */
 function flmm_mig_redirects() {

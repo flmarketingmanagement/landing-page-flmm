@@ -302,9 +302,9 @@ function flmm_news_create( WP_REST_Request $req ) {
 	}
 	$cat = flmm_mig_category( $p['cat'] );
 	$ids = array();
-	// Los posts salen a nombre de Alejandro Lovera, no del usuario de la contraseña de aplicación.
-	$author = flmm_mig_author_user();
-	$author = $author ? (int) $author->ID : get_current_user_id();
+	// SEO y AEO a nombre de Daniel Mansutti y el resto de Alejandro Lovera, no del usuario de la contraseña de aplicación.
+	$author = flmm_mig_author_for( $p['cat'] );
+	$author = $author ? $author : get_current_user_id();
 	foreach ( array( 'en', 'es' ) as $lang ) {
 		$d  = $p[ $lang ];
 		$id = wp_insert_post(
