@@ -64,6 +64,7 @@ function flmm_mig_title_overrides() {
  */
 function flmm_mig_media() {
 	return array(
+		'author-daniel'         => array( 'Daniel Mansutti, SEO and GEO consultant at FL Marketing Management', 'Daniel Mansutti, consultor SEO y GEO en FL Marketing Management' ),
 		'consulting'            => array( 'Digital marketing strategy: chess pieces and a pink growth path toward a clear goal', 'Estrategia de marketing digital: piezas de ajedrez y un camino rosa de crecimiento hacia un objetivo claro' ),
 		'performance-marketing' => array( 'Performance marketing agency: scattered audiences focused into a single conversion', 'Agencia de performance marketing: audiencias dispersas que se enfocan en una sola conversión' ),
 		'seo-aeo'               => array( 'AEO and SEO services: content connected to search engines and AI answers', 'Servicios de AEO y SEO: contenido conectado a buscadores y a respuestas de IA' ),
@@ -277,6 +278,7 @@ function flmm_mig_seo_author() {
 		'description_es' => 'Ingeniero de sistemas y consultor SEO y GEO en FL Marketing Management. Trabaja el SEO técnico y el AEO para que las marcas aparezcan en Google y en las respuestas de la IA.',
 		'flmm_role'      => 'SEO & GEO consultant',
 		'flmm_role_es'   => 'Consultor SEO y GEO',
+		'flmm_linkedin'  => 'https://www.linkedin.com/in/daniel-mansutti/',
 	);
 }
 
