@@ -863,3 +863,76 @@ body:not(.paged) .flmm-posts > li:first-child .flmm-card__excerpt { font-size: 1
 .flmm-ai-band .wp-block-button:not(.is-style-ghost) .wp-block-button__link:hover { background: var(--pink); }
 .flmm-ai-band .wp-block-button.is-style-ghost .wp-block-button__link { color: var(--on-dark); border-color: var(--field-line); }
 @media (max-width: 860px) { .wp-site-blocks .flmm-ai-band { grid-template-columns: 1fr; border-radius: 20px; } }
+
+/* Aplausos del blog */
+.flmm-claps {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .9rem;
+	margin: 3rem 0 2.5rem;
+	text-align: center;
+}
+.flmm-claps__btn {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 92px;
+	height: 92px;
+	padding: 0;
+	border: 2px solid var(--line);
+	border-radius: 50%;
+	background: var(--bg);
+	color: var(--ink);
+	cursor: pointer;
+	transition: border-color .2s ease, transform .15s ease, color .2s ease;
+}
+.flmm-claps__btn:hover,
+.flmm-claps__btn:focus-visible {
+	border-color: var(--ink);
+}
+.flmm-claps__btn:focus-visible {
+	outline: 2px solid var(--pink);
+	outline-offset: 3px;
+}
+.flmm-claps__btn:active {
+	transform: scale(.94);
+}
+.flmm-claps.is-clapped .flmm-claps__btn {
+	border-color: var(--pink);
+	color: var(--pink);
+}
+.flmm-claps__btn:disabled {
+	cursor: default;
+}
+.flmm-claps__bubble {
+	position: absolute;
+	top: -.4rem;
+	left: 50%;
+	padding: .2rem .55rem;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--bg);
+	font: 600 .8rem/1 var(--mono);
+	opacity: 0;
+	transform: translate(-50%, 0);
+	pointer-events: none;
+}
+.flmm-claps.is-pop .flmm-claps__bubble {
+	animation: flmm-clap-pop .8s ease forwards;
+}
+@keyframes flmm-clap-pop {
+	0% { opacity: 0; transform: translate(-50%, 6px); }
+	25% { opacity: 1; transform: translate(-50%, -14px); }
+	75% { opacity: 1; transform: translate(-50%, -22px); }
+	100% { opacity: 0; transform: translate(-50%, -30px); }
+}
+.flmm-claps__label {
+	margin: 0;
+	font-size: 1.15rem;
+	color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+	.flmm-claps__btn { transition: none; }
+	.flmm-claps.is-pop .flmm-claps__bubble { animation: none; opacity: 1; transform: translate(-50%, -18px); }
+}
