@@ -779,7 +779,7 @@ function flmm_mig_step_author() {
 	$seo = flmm_mig_seo_author_user();
 	if ( $seo ) {
 		$d = flmm_mig_seo_author();
-		foreach ( array( 'description', 'description_es', 'flmm_role', 'flmm_role_es' ) as $key ) {
+		foreach ( array( 'description', 'description_es', 'flmm_role', 'flmm_role_es', 'flmm_linkedin' ) as $key ) {
 			update_user_meta( $seo->ID, $key, $d[ $key ] );
 		}
 		$foto = flmm_mig_image( 'author-daniel', 'en' );
