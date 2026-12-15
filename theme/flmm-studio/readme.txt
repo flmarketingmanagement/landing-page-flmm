@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.8 =
+* Blog: botón de aplausos antes de la biografía del autor. Hasta 10 por sesión y artículo; el total se guarda en el post (flmm_claps) y se lee por REST (flmm/v1/claps). Evento blog_clap en el dataLayer.
 
 = 1.4.7 =
 * Amazon Ads: sección en Marketing de Performance (socios, Sponsored Ads, Amazon DSP y CTV con Paramount), Amazon Ads en "Sobre nosotros" y en la FAQ de plataformas, y el perfil del directorio en sameAs de la organización.
