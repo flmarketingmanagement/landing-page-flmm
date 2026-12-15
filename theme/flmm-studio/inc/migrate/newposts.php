@@ -146,10 +146,9 @@ function flmm_mig_new_post_content( $d, $lang ) {
  * Paso de la migración: crea, actualiza y programa los artículos nuevos.
  */
 function flmm_mig_step_newposts() {
-	$user   = flmm_mig_author_user();
-	$author = $user ? $user->ID : 0;
 	foreach ( flmm_mig_new_posts() as $p ) {
-		$cat = flmm_mig_category( $p['cat'] );
+		$author = flmm_mig_author_for( $p['cat'] );
+		$cat    = flmm_mig_category( $p['cat'] );
 		$ids = array();
 		foreach ( array( 'en', 'es' ) as $lang ) {
 			$d     = $p[ $lang ];

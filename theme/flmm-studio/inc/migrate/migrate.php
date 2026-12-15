@@ -647,10 +647,9 @@ function flmm_mig_step_posts() {
 		flmm_mig_log( 'Primero ejecuta el paso de idiomas.', 'error' );
 		return;
 	}
-	$user   = flmm_mig_author_user();
-	$author = $user ? $user->ID : 0;
 	foreach ( flmm_mig_posts() as $pair ) {
-		$cat = flmm_mig_category( $pair['cat'] );
+		$author = flmm_mig_author_for( $pair['cat'] );
+		$cat    = flmm_mig_category( $pair['cat'] );
 		$ids = array();
 		foreach ( array( 'en', 'es' ) as $lang ) {
 			$post = get_post( $pair[ $lang ]['id'] );
@@ -703,6 +702,48 @@ function flmm_mig_author_user() {
 }
 
 /**
+ * Usuario de Daniel Mansutti (autor de SEO y AEO). Si no existe, lo crea sin rol ni acceso.
+ *
+ * @return WP_User|false
+ */
+function flmm_mig_seo_author_user() {
+	$a    = flmm_mig_seo_author();
+	$user = get_user_by( 'slug', $a['slug'] );
+	if ( $user ) {
+		return $user;
+	}
+	$id = wp_insert_user(
+		array(
+			'user_login'    => $a['slug'],
+			'user_nicename' => $a['slug'],
+			'user_pass'     => wp_generate_password( 40, true, true ),
+			'first_name'    => $a['first_name'],
+			'last_name'     => $a['last_name'],
+			'display_name'  => $a['display_name'],
+			'role'          => '',
+		)
+	);
+	if ( is_wp_error( $id ) ) {
+		flmm_mig_log( 'No pude crear el usuario de ' . $a['display_name'] . ': ' . $id->get_error_message(), 'error' );
+		return false;
+	}
+	flmm_mig_log( 'Usuario de ' . $a['display_name'] . ' creado (#' . (int) $id . ', sin rol).' );
+	return get_user_by( 'id', $id );
+}
+
+/**
+ * Autor según la categoría: SEO y AEO ("aeo") a Daniel Mansutti, el resto a Alejandro Lovera.
+ *
+ * @param string $cat Clave de categoría.
+ * @return int ID del usuario o 0.
+ */
+function flmm_mig_author_for( $cat ) {
+	$user = 'aeo' === $cat ? flmm_mig_seo_author_user() : false;
+	$user = $user ? $user : flmm_mig_author_user();
+	return $user ? (int) $user->ID : 0;
+}
+
+/**
  * 8. Autor.
  */
 function flmm_mig_step_author() {
@@ -734,27 +775,56 @@ function flmm_mig_step_author() {
 		flmm_mig_log( 'Foto de autor de Alejandro Lovera: adjunto #' . (int) $foto['id'] . '.' );
 	}
 
-	// Todos los artículos del blog a nombre de Alejandro Lovera (los del bot de
-	// noticias se creaban con el usuario de la contraseña de aplicación).
-	$otros = get_posts(
+	// Daniel Mansutti: datos del perfil.
+	$seo = flmm_mig_seo_author_user();
+	if ( $seo ) {
+		$d = flmm_mig_seo_author();
+		foreach ( array( 'description', 'description_es', 'flmm_role', 'flmm_role_es' ) as $key ) {
+			update_user_meta( $seo->ID, $key, $d[ $key ] );
+		}
+		$foto = flmm_mig_image( 'author-daniel', 'en' );
+		if ( $foto ) {
+			update_user_meta( $seo->ID, 'flmm_photo', (int) $foto['id'] );
+		}
+	}
+
+	// Autor por categoría: SEO y AEO a Daniel Mansutti, el resto a Alejandro Lovera
+	// (los del bot de noticias se creaban con el usuario de la contraseña de aplicación).
+	$aeo_terms = array();
+	foreach ( flmm_mig_categories()['aeo'] as $def ) {
+		$term = get_term_by( 'slug', $def[1], 'category' );
+		if ( $term ) {
+			$aeo_terms[] = (int) $term->term_id;
+		}
+	}
+	$todos = get_posts(
 		array(
 			'post_type'      => 'post',
 			'post_status'    => array( 'publish', 'future', 'draft', 'pending', 'private' ),
-			'author__not_in' => array( $user->ID ),
 			'posts_per_page' => -1,
-			'fields'         => 'ids',
 			'lang'           => '',
 		)
 	);
 	// Directo en la tabla: wp_update_post cambiaría la fecha de modificación
 	// ("Actualizado el …") de todos los artículos.
 	global $wpdb;
-	foreach ( $otros as $post_id ) {
-		$wpdb->update( $wpdb->posts, array( 'post_author' => $user->ID ), array( 'ID' => $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		clean_post_cache( $post_id );
+	$cambios = array( $user->ID => 0 );
+	if ( $seo ) {
+		$cambios[ $seo->ID ] = 0;
 	}
-	if ( $otros ) {
-		flmm_mig_log( count( $otros ) . ' artículos pasados a nombre de Alejandro Lovera.' );
+	foreach ( $todos as $post ) {
+		$es_aeo = $seo && $aeo_terms && array_intersect( $aeo_terms, wp_get_post_categories( $post->ID ) );
+		$quien  = $es_aeo ? $seo->ID : $user->ID;
+		if ( (int) $post->post_author !== (int) $quien ) {
+			$wpdb->update( $wpdb->posts, array( 'post_author' => $quien ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			++$cambios[ $quien ];
+		}
+	}
+	foreach ( $cambios as $uid => $n ) {
+		if ( $n ) {
+			flmm_mig_log( $n . ' artículos pasados a nombre de ' . get_the_author_meta( 'display_name', $uid ) . '.' );
+		}
 	}
 }
 
