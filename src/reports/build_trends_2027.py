@@ -64,8 +64,7 @@ body { font-family: Geist, sans-serif; color: #303030; background: #F4F2EE; font
 .cover .line:after { content: ""; position: absolute; right: -6px; top: -4.5px; width: 12px; height: 12px; border-radius: 50%%; background: #ff78a8; }
 .cover .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
 .cover .by { font-size: 10pt; color: #c3beb9; line-height: 1.6; }
-.cover .sig { border-color: #F4F2EE; }
-.cover .sig img { filter: invert(1) brightness(1.2); }
+.logo { width: 1.1in; height: auto; display: block; }
 .cover .year { font-family: GeistMono, monospace; font-size: 150pt; line-height: 1; color: #3a3939; position: absolute; right: .5in; bottom: 1.6in; letter-spacing: -.05em; }
 /* Interiores */
 h2 { font-size: 26pt; line-height: 1.12; letter-spacing: -.01em; margin: .1in 0 .12in; font-weight: 640; }
@@ -103,8 +102,7 @@ sup.c { font-family: GeistMono, monospace; font-size: 6.5pt; color: #9a9591; ver
 .about .line { height: 3px; width: 1in; background: #ff78a8; margin: .2in 0 .3in; }
 .about .big { font-size: 20pt; line-height: 1.35; max-width: 6.2in; }
 .about .ctaq { font-size: 13pt; color: #d8d3cd; margin-top: .3in; max-width: 6in; }
-.about .sig { margin-top: .6in; border-color: #F4F2EE; }
-.about .sig img { filter: invert(1) brightness(1.2); }
+.about .logo { margin-top: .6in; width: 1.3in; }
 .cta { margin-top: .25in; background: #fff; border: 1px solid #e3dfd9; border-radius: 14px; padding: .2in .24in; }
 .cta .line { height: 2px; width: .8in; background: #ff78a8; margin: .1in 0 .12in; }
 """
@@ -120,7 +118,7 @@ def build(lang):
     c = CONTENT[lang]
     check(lang, c)
     fonts = (THEME / "assets" / "fonts").as_uri()
-    sig = (THEME / "assets" / "brand" / "sig.png").as_uri()
+    sig = (ROOT / "src" / "reports" / "assets" / "sig-pink.png").as_uri()
     pages = []
     n = 1
 
@@ -130,7 +128,7 @@ def build(lang):
         f'<div class="sub">{esc(c["subtitle"])}</div><div class="line"></div></div>'
         f'<div class="year">2027</div>'
         f'<div class="bottom"><div class="by">{esc(c["by"])}<br>flmarketingmanagement.com</div>'
-        f'<div class="sig"><img src="{sig}" alt=""></div></div>', n, lang, cover=True))
+        f'<img class="logo" src="{sig}" alt=""></div>', n, lang, cover=True))
 
     # Intro + 7 puntos + índice
     n += 1
@@ -176,7 +174,7 @@ def build(lang):
     pages.append(page(
         f'<div class="about"><div class="label">{esc(c["about_title"])}</div><div class="line"></div>'
         f'<p class="big">{esc(c["about"])}</p><p class="ctaq">{esc(c["cta"])}</p>'
-        f'<div class="sig"><img src="{sig}" alt=""></div></div>', n, lang, cover=True))
+        f'<img class="logo" src="{sig}" alt=""></div>', n, lang, cover=True))
 
     doc = f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{esc(c["title"])}</title><style>{CSS % {"fonts": fonts}}</style></head><body>{"".join(pages)}</body></html>'
     out = OUT / f"trends-2027-{lang}.html"
