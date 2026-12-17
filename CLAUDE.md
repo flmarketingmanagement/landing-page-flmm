@@ -25,6 +25,7 @@
 - Equipo en carrusel. Felipe Ríos Barraza figura como advisor.
 - Autores del blog: SEO y AEO (categoría `aeo`) a nombre de Daniel Mansutti; el resto, Alejandro Lovera. Lo aplica la migración (`flmm_mig_author_for()`) y el endpoint del bot de noticias. Daniel es un usuario local sin rol (no tiene cuenta de WordPress.com). Su foto: subir `author-daniel` a `inc/migrate/media`.
 - Las URLs de servicios existentes se mantienen para no perder posicionamiento.
+- Descargables (lead magnets): se definen en `inc/lead-magnet.php` (`flmm_lead_magnets()`); la tarjeta de descarga se activa por post en `flmm_lead_magnet_posts()` (slug del post => clave). El informe Tendencias 2027 se escribe en `src/reports/trends_2027_content.py` y se genera con `python3 src/reports/build_trends_2027.py && node src/reports/build_trends_2027.js` (PDF a `inc/migrate/media`). Si cambia el PDF, usar un nombre de archivo nuevo. Leads: n8n "FLMM · Leads descargables" → Supabase `flmm_descargas`.
 
 ## Sitio y entornos
 - Producción: flmarketingmanagement.com (blog ID 226031076). Staging: staging-a94a-flmarketingmanagement.wpcomstaging.com (blog ID 257600917).

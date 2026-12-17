@@ -25,6 +25,7 @@ function flmm_mig_steps() {
 		'media'     => array( '3. Subir ilustraciones con texto alternativo EN y ES', 'flmm_mig_step_media' ),
 		'services'  => array( '4. Servicios (11 páginas EN y ES con plantilla Servicio)', 'flmm_mig_step_services' ),
 		'company'   => array( '5. Páginas de empresa (Florida, Lakeland, About, podcasts, privacidad, contacto)', 'flmm_mig_step_company' ),
+		'leadmagnet' => array( '5b. Descargables: PDF y landing (Tendencias 2027)', 'flmm_mig_step_leadmagnet' ),
 		'home'      => array( '6. Home y blog (portada, página de entradas)', 'flmm_mig_step_home' ),
 		'posts'     => array( '7. Blog: idiomas, pares EN/ES, categorías y correcciones', 'flmm_mig_step_posts' ),
 		'newposts'  => array( '7b. Artículos nuevos del blog (EN y ES, programados)', 'flmm_mig_step_newposts' ),
@@ -1182,4 +1183,94 @@ function flmm_mig_render() {
 		<?php endif; ?>
 	</div>
 	<?php
+}
+
+/**
+ * 5b. Descargables: sube los PDF y crea la landing de cada uno en EN y ES.
+ */
+function flmm_mig_step_leadmagnet() {
+	if ( ! flmm_mig_has_pll() ) {
+		flmm_mig_log( 'Primero ejecuta el paso de idiomas.', 'error' );
+		return;
+	}
+	$files = (array) get_option( 'flmm_lead_files', array() );
+	foreach ( flmm_lead_magnets() as $key => $m ) {
+		foreach ( $m['pdf'] as $lang => $file ) {
+			if ( ! file_exists( __DIR__ . '/media/' . $file ) ) {
+				flmm_mig_log( 'Falta el PDF ' . $file . ' en inc/migrate/media.', 'warn' );
+				continue;
+			}
+			$id = flmm_mig_upload( $file, $m['title'][ $lang ], $m['title'][ $lang ] . ' (PDF)' );
+			if ( $id ) {
+				$files[ $key ][ $lang ] = $id;
+			}
+		}
+		foreach ( $m['cover'] as $lang => $ckey ) {
+			$img = flmm_mig_image( $ckey, $lang );
+			if ( $img ) {
+				$files[ $key ]['cover'][ $lang ] = (int) $img['id'];
+			}
+		}
+		if ( empty( $m['page'] ) || empty( $m['landing'] ) ) {
+			continue;
+		}
+		$en   = flmm_mig_lead_landing( $key, 'en' );
+		$es   = flmm_mig_lead_landing( $key, 'es' );
+		$pair = flmm_mig_page_pair(
+			$m['page'],
+			array( 'post_title' => $en['title'], 'post_content' => $en['content'], 'page_template' => 'page-landing', 'post_excerpt' => $en['excerpt'], 'comment_status' => 'closed' ),
+			array( 'post_title' => $es['title'], 'post_content' => $es['content'], 'page_template' => 'page-landing', 'post_excerpt' => $es['excerpt'], 'comment_status' => 'closed' )
+		);
+		foreach ( $pair as $lang => $id ) {
+			$img = flmm_mig_image( $m['cover'][ $lang ], $lang );
+			if ( $img ) {
+				set_post_thumbnail( $id, $img['id'] );
+			}
+		}
+		flmm_mig_log( 'Landing del descargable ' . $key . ': EN #' . (int) ( $pair['en'] ?? 0 ) . ', ES #' . (int) ( $pair['es'] ?? 0 ) . '.' );
+	}
+	update_option( 'flmm_lead_files', $files, false );
+	flmm_mig_log( 'PDF de descargables: ' . wp_json_encode( $files ) );
+}
+
+/**
+ * Contenido de la landing de un descargable: texto e imagen a la izquierda, formulario a la derecha.
+ *
+ * @param string $key  Clave del descargable.
+ * @param string $lang Idioma.
+ * @return array title, content, excerpt.
+ */
+function flmm_mig_lead_landing( $key, $lang ) {
+	$m     = flmm_lead_magnets()[ $key ];
+	$l     = $m['landing'];
+	$cover = flmm_mig_image( $m['cover'][ $lang ], $lang );
+	$img   = '';
+	if ( $cover ) {
+		$img = flmm_bo( 'image', array( 'id' => (int) $cover['id'], 'sizeSlug' => 'large', 'linkDestination' => 'none', 'className' => 'flmm-lm__cover' ) )
+			. '<figure class="wp-block-image size-large flmm-lm__cover"><img src="' . esc_url( $cover['url'] ) . '" alt="' . esc_attr( $cover['alt'] ) . '" class="wp-image-' . (int) $cover['id'] . '"/></figure><!-- /wp:image -->';
+	}
+	$items = '';
+	foreach ( $l['inside'][ $lang ] as $item ) {
+		$items .= '<!-- wp:list-item --><li>' . $item . '</li><!-- /wp:list-item -->';
+	}
+	$list = flmm_bo( 'list', array( 'className' => 'flmm-lm__list' ) ) . '<ul class="wp-block-list flmm-lm__list">' . $items . '</ul><!-- /wp:list -->';
+
+	$left  = flmm_p( esc_html( $m['kicker'][ $lang ] ), 'flmm-label' )
+		. flmm_h( 1, esc_html( $l['h1'][ $lang ] ), 'flmm-lm__title' )
+		. flmm_p( $l['lead'][ $lang ], 'flmm-lm__lead' )
+		. $img
+		. flmm_h( 2, esc_html( $l['inside_h'][ $lang ] ), 'flmm-lm__h2' )
+		. $list;
+	$right = flmm_bo( 'flmm/lead-magnet', array( 'key' => $key ), true );
+
+	$content = flmm_group(
+		flmm_group( $left, array( 'className' => 'flmm-lm__main', 'layout' => array( 'type' => 'default' ) ) )
+		. flmm_group( $right, array( 'className' => 'flmm-lm__aside', 'layout' => array( 'type' => 'default' ) ) ),
+		array( 'align' => 'full', 'className' => 'flmm-lm', 'layout' => array( 'type' => 'default' ) )
+	);
+	return array(
+		'title'   => $l['h1'][ $lang ],
+		'content' => $content,
+		'excerpt' => wp_strip_all_tags( $l['lead'][ $lang ] ),
+	);
 }
