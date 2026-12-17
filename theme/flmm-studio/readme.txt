@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.10
+Stable tag: 1.4.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.11 =
+* Descargables con formulario: informe Tendencias de marketing 2027 (PDF EN y ES), landing /marketing-trends-2027/ y /es/tendencias-de-marketing-2027/, bloque flmm/lead-magnet, endpoint flmm/v1/lead-magnet (n8n: guarda en Supabase, manda el link por email y avisa por Telegram) y tarjeta de descarga en los posts de flmm_lead_magnet_posts(). Política de privacidad actualizada.
 
 = 1.4.10 =
 * Daniel Mansutti: foto de autor (author-daniel) y LinkedIn en su biografía y en el schema Person.

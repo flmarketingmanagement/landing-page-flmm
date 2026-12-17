@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLMM_VERSION', '1.4.10' );
+define( 'FLMM_VERSION', '1.4.11' );
 define( 'FLMM_DIR', get_template_directory() );
 define( 'FLMM_URI', get_template_directory_uri() );
 
@@ -25,6 +25,7 @@ require_once FLMM_DIR . '/inc/seo.php';
 require_once FLMM_DIR . '/inc/news-blog.php';
 require_once FLMM_DIR . '/inc/ai-visibility.php';
 require_once FLMM_DIR . '/inc/claps.php';
+require_once FLMM_DIR . '/inc/lead-magnet.php';
 
 require_once FLMM_DIR . '/inc/migrate/auto.php';
 if ( is_admin() ) {
