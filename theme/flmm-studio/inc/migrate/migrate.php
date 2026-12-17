@@ -946,7 +946,7 @@ function flmm_mig_step_seo() {
 			flmm_mig_set_seo( $services[ $s['slug'] ][ $lang ], array( $title, html_entity_decode( $s['desc'][ $lang ], ENT_QUOTES ), html_entity_decode( wp_strip_all_tags( ! empty( $s['kw'] ) ? $s['kw'][ $lang ] : $s['name'][ $lang ] ), ENT_QUOTES ) ) );
 		}
 	}
-	$pages = array_merge( (array) flmm_mig_state( 'company' ), (array) flmm_mig_state( 'home' ) );
+	$pages = array_merge( (array) flmm_mig_state( 'company' ), (array) flmm_mig_state( 'home' ), (array) flmm_mig_state( 'leadmagnet' ) );
 	foreach ( flmm_mig_page_seo() as $slug => $by_lang ) {
 		foreach ( $by_lang as $lang => $seo ) {
 			if ( ! empty( $pages[ $slug ][ $lang ] ) ) {
@@ -1193,7 +1193,8 @@ function flmm_mig_step_leadmagnet() {
 		flmm_mig_log( 'Primero ejecuta el paso de idiomas.', 'error' );
 		return;
 	}
-	$files = (array) get_option( 'flmm_lead_files', array() );
+	$files    = (array) get_option( 'flmm_lead_files', array() );
+	$landings = array();
 	foreach ( flmm_lead_magnets() as $key => $m ) {
 		foreach ( $m['pdf'] as $lang => $file ) {
 			if ( ! file_exists( __DIR__ . '/media/' . $file ) ) {
@@ -1227,9 +1228,17 @@ function flmm_mig_step_leadmagnet() {
 				set_post_thumbnail( $id, $img['id'] );
 			}
 		}
+		$landings[ $m['page'] ] = $pair;
+		$seo                    = flmm_mig_page_seo();
+		foreach ( $pair as $lang => $id ) {
+			if ( ! empty( $seo[ $m['page'] ][ $lang ] ) ) {
+				flmm_mig_set_seo( $id, $seo[ $m['page'] ][ $lang ] );
+			}
+		}
 		flmm_mig_log( 'Landing del descargable ' . $key . ': EN #' . (int) ( $pair['en'] ?? 0 ) . ', ES #' . (int) ( $pair['es'] ?? 0 ) . '.' );
 	}
 	update_option( 'flmm_lead_files', $files, false );
+	flmm_mig_state( 'leadmagnet', $landings );
 	flmm_mig_log( 'PDF de descargables: ' . wp_json_encode( $files ) );
 }
 
