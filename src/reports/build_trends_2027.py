@@ -2,9 +2,9 @@
 
 Uso: python3 src/reports/build_trends_2027.py
 Salida:
-  theme/flmm-studio/inc/migrate/media/flmm-marketing-trends-2027-en.pdf
-  theme/flmm-studio/inc/migrate/media/flmm-tendencias-marketing-2027-es.pdf
-  theme/flmm-studio/inc/migrate/media/trends-2027-cover-illustration.webp (vía node build_trends_2027.js)
+  theme/flmm-studio/inc/migrate/media/flmm-marketing-trends-2027-en-v2.pdf
+  theme/flmm-studio/inc/migrate/media/flmm-tendencias-marketing-2027-es-v2.pdf
+  theme/flmm-studio/inc/migrate/media/trends-2027-cover-v2-illustration.webp y tendencias-2027-cover-v2-illustration.webp (vía node build_trends_2027.js)
 Valida que no haya raya larga.
 """
 import html
@@ -118,7 +118,7 @@ def build(lang):
     c = CONTENT[lang]
     check(lang, c)
     fonts = (THEME / "assets" / "fonts").as_uri()
-    sig = (ROOT / "src" / "reports" / "assets" / "sig-pink.png").as_uri()
+    sig = (ROOT / "src" / "reports" / "assets" / "firma-2027-pink.svg").as_uri()
     pages = []
     n = 1
 
