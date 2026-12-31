@@ -23,6 +23,7 @@ function flmm_mig_steps() {
 		'languages' => array( '1. Idiomas (Polylang: EN sin prefijo, ES en /es/)', 'flmm_mig_step_languages' ),
 		'assign'    => array( '2. Asignar inglés al contenido existente', 'flmm_mig_step_assign' ),
 		'media'     => array( '3. Subir ilustraciones con texto alternativo EN y ES', 'flmm_mig_step_media' ),
+		'brand'     => array( '3b. Marca: ícono del sitio (favicon) y logo de la organización en Rank Math', 'flmm_mig_step_brand' ),
 		'services'  => array( '4. Servicios (11 páginas EN y ES con plantilla Servicio)', 'flmm_mig_step_services' ),
 		'company'   => array( '5. Páginas de empresa (Florida, Lakeland, About, podcasts, privacidad, contacto)', 'flmm_mig_step_company' ),
 		'leadmagnet' => array( '5b. Descargables: PDF y landing (Tendencias 2027)', 'flmm_mig_step_leadmagnet' ),
@@ -333,6 +334,23 @@ function flmm_mig_step_media() {
 		flmm_mig_log( sprintf( '%s: EN #%d, ES #%d (%s)', $file, $en, $es, wp_get_attachment_url( $en ) ) );
 	}
 	flmm_mig_state( 'media', $map );
+}
+
+/**
+ * 3b. Marca: ícono del sitio y logo de la organización (Rank Math).
+ * Si cambia el logo, usar un nombre de archivo nuevo (la subida no se repite con el mismo nombre).
+ */
+function flmm_mig_step_brand() {
+	$icon = flmm_mig_upload( 'flmm-site-icon-2027.png', 'FL Marketing Management', 'FL Marketing Management icon' );
+	if ( ! $icon ) {
+		return;
+	}
+	update_option( 'site_icon', $icon );
+	$titles                           = (array) get_option( 'rank-math-options-titles', array() );
+	$titles['knowledgegraph_logo']    = wp_get_attachment_url( $icon );
+	$titles['knowledgegraph_logo_id'] = $icon;
+	update_option( 'rank-math-options-titles', $titles );
+	flmm_mig_log( sprintf( 'Ícono del sitio y logo de Rank Math: #%d (%s)', $icon, wp_get_attachment_url( $icon ) ) );
 }
 
 /**

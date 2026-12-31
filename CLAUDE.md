@@ -3,7 +3,7 @@
 ## Marca
 - Colores: carbón `#303030`, rosa `#ff78a8` (solo acentos), fondo hueso `#F4F2EE`.
 - Tipografía: Geist (texto y títulos), Geist Mono (etiquetas y datos).
-- Logo: firma manuscrita dentro de un círculo (`assets/brand/`). Se usa como máscara CSS para colorearla.
+- Logo: firma manuscrita (versión 2027). Originales en `assets/brand/logo-2027-{charcoal,pink,white}.svg`; en el theme la máscara es `assets/brand/firma-2027.svg` (se colorea con CSS, sin círculo de fondo). Favicon y logo de Rank Math: `inc/migrate/media/flmm-site-icon-2027.png` (paso 3b de la migración).
 - Estilo: sobrio y neutro. Sin gradientes llamativos ni cursivas de colores.
 
 ## Reglas de contenido
