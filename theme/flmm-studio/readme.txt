@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.12
+Stable tag: 1.4.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.13 =
+* Logo nuevo (firma 2027): máscara SVG del encabezado, pie y contacto, logo del schema Organization, ícono del sitio (favicon) y logo de la organización en Rank Math (paso de migración 3b).
 
 = 1.4.12 =
 * Landing de Tendencias 2027: carga el título, la descripción y la palabra clave de Rank Math (el paso de SEO no incluía las landings de descargables).

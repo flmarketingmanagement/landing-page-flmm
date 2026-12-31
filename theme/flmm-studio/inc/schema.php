@@ -147,7 +147,7 @@ function flmm_schema_graph() {
 			'legalName'    => 'FL Marketing Management, LLC',
 			'url'          => $home,
 			'email'        => flmm_option( 'email' ),
-			'logo'         => FLMM_URI . '/assets/brand/sig.png',
+			'logo'         => FLMM_URI . '/assets/brand/logo-2027.png',
 			'sameAs'       => flmm_org_same_as(),
 			'contactPoint' => array(
 				'@type'             => 'ContactPoint',

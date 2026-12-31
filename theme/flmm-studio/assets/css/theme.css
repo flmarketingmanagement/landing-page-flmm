@@ -24,7 +24,7 @@
 	--gut: var(--wp--custom--gutter);
 	--r: 18px;
 	--r-sm: 14px;
-	--sig: url("../brand/sig.png");
+	--sig: url("../brand/firma-2027.svg");
 	--section: clamp(4.5rem, 10vw, 8rem);
 }
 
@@ -106,10 +106,10 @@ p.is-style-tag,
 	background: currentColor;
 	-webkit-mask: var(--sig) center / contain no-repeat;
 	mask: var(--sig) center / contain no-repeat;
-	aspect-ratio: 640 / 449;
+	aspect-ratio: 718 / 508;
 }
 .flmm-mark { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; flex: none; transition: background .3s, color .3s; }
-.flmm-mark .flmm-sig { width: 58%; }
+.flmm-mark .flmm-sig { width: 64%; }
 a:hover .flmm-mark { background: var(--pink); color: var(--ink); }
 .flmm-brand { display: flex; align-items: center; gap: .8rem; font-weight: 500; font-size: 15px; letter-spacing: -.01em; line-height: 1.25; color: var(--ink); }
 .flmm-brand small { display: block; font: 400 12px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
