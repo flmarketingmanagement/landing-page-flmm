@@ -65,8 +65,8 @@ function flmm_mig_title_overrides() {
  */
 function flmm_mig_media() {
 	return array(
-		'trends-2027-cover'     => array( 'Cover of the Marketing Trends 2027 report by FL Marketing Management', 'Portada del informe Marketing Trends 2027 de FL Marketing Management' ),
-		'tendencias-2027-cover' => array( 'Cover of the Tendencias de marketing 2027 report by FL Marketing Management', 'Portada del informe Tendencias de marketing 2027 de FL Marketing Management' ),
+		'trends-2027-cover-v2'     => array( 'Cover of the Marketing Trends 2027 report by FL Marketing Management', 'Portada del informe Marketing Trends 2027 de FL Marketing Management' ),
+		'tendencias-2027-cover-v2' => array( 'Cover of the Tendencias de marketing 2027 report by FL Marketing Management', 'Portada del informe Tendencias de marketing 2027 de FL Marketing Management' ),
 		'author-daniel'         => array( 'Daniel Mansutti, SEO and GEO consultant at FL Marketing Management', 'Daniel Mansutti, consultor SEO y GEO en FL Marketing Management' ),
 		'consulting'            => array( 'Digital marketing strategy: chess pieces and a pink growth path toward a clear goal', 'Estrategia de marketing digital: piezas de ajedrez y un camino rosa de crecimiento hacia un objetivo claro' ),
 		'performance-marketing' => array( 'Performance marketing agency: scattered audiences focused into a single conversion', 'Agencia de performance marketing: audiencias dispersas que se enfocan en una sola conversión' ),

@@ -31,8 +31,8 @@ function flmm_lead_magnets() {
 	return array(
 		'trends-2027' => array(
 			'page'    => 'marketing-trends-2027',
-			'pdf'     => array( 'en' => 'flmm-marketing-trends-2027-en.pdf', 'es' => 'flmm-tendencias-marketing-2027-es.pdf' ),
-			'cover'   => array( 'en' => 'trends-2027-cover', 'es' => 'tendencias-2027-cover' ),
+			'pdf'     => array( 'en' => 'flmm-marketing-trends-2027-en-v2.pdf', 'es' => 'flmm-tendencias-marketing-2027-es-v2.pdf' ),
+			'cover'   => array( 'en' => 'trends-2027-cover-v2', 'es' => 'tendencias-2027-cover-v2' ),
 			'title'   => array( 'en' => 'Marketing Trends 2027', 'es' => 'Tendencias de marketing 2027' ),
 			'kicker'  => array( 'en' => 'Free report', 'es' => 'Informe gratis' ),
 			'summary' => array(

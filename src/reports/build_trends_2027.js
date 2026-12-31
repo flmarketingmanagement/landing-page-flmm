@@ -6,8 +6,8 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..', '..');
 const media = path.join(root, 'theme', 'flmm-studio', 'inc', 'migrate', 'media');
 const files = {
-  en: 'flmm-marketing-trends-2027-en.pdf',
-  es: 'flmm-tendencias-marketing-2027-es.pdf',
+  en: 'flmm-marketing-trends-2027-en-v2.pdf',
+  es: 'flmm-tendencias-marketing-2027-es-v2.pdf',
 };
 
 (async () => {

@@ -3,7 +3,7 @@ Contributors: flmarketingmanagement
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.13
+Stable tag: 1.4.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Logo, sello AMA e ilustraciones: propiedad de FL Marketing Management, LLC y de 
 No se incluyen bajo la GPL.
 
 == Changelog ==
+
+= 1.4.14 =
+* Informe Tendencias 2027 con el logo nuevo: PDF EN y ES y portadas con nombres nuevos (-v2), que la migración sube y enlaza en la landing y el formulario.
 
 = 1.4.13 =
 * Logo nuevo (firma 2027, sin círculo de fondo): máscara SVG del encabezado, pie y contacto, logo del schema Organization, ícono del sitio (favicon) y logo de la organización en Rank Math (paso de migración 3b).
